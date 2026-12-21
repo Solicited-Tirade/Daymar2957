@@ -1,0 +1,17 @@
+# Medrunner at Daymar Rally 2957
+
+A static event page for Medrunner’s medical and racing teams. Race Day shows the January 23, 2027, 16:00 UTC start in the visitor’s time zone.
+
+Open [index.html](index.html) locally or serve this directory as a static site. All paths are relative. No build step, API keys or package installation are needed.
+
+## Deployment
+
+Keep `index.html` at the publishing root alongside the scripts, stylesheet, calendar file and `assets/`. The same layout works under a repository subpath.
+
+## Maintenance
+
+- Keep the start time in `site.js`, the fallback dates and city rows in `index.html`, and the UTC calendar event in `daymar-rally-2957.ics` in sync.
+- Each city uses four WebP photographs. For example, Los Angeles uses `lax.webp`, `lax-2.webp`, `lax-3.webp` and `lax-4.webp`. Keep the [photo credits](assets/cities/credits.html) in gallery order.
+- Check both desktop and mobile layouts, the time zone selector, calendar download, pause control and reduced motion after changes.
+
+See [asset sources and credits](SOURCES.md) and the [Mohave font license](assets/Mohave-LICENSE.txt).

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Medrunner//Daymar Rally 2957//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:daymar-rally-2957-20270123@medrunner.space
+DTSTAMP:20261220T223100Z
+DTSTART:20270123T160000Z
+SUMMARY:Daymar Rally 2957 | Medrunner
+LOCATION:Star Citizen / Twitch - ATMO Esports
+URL:https://www.atmo.gg/events/daymar-rally
+DESCRIPTION:Medrunner is an official medical team and is racing as
+  Medrunner.\n\nWatch live: https://www.twitch.tv/atmoesports\n
+ Event details: https://www.atmo.gg/events/daymar-rally\n
+ Medrunner: https://www.medrunner.space
+END:VEVENT
+END:VCALENDAR
