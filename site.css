@@ -1692,7 +1692,7 @@ h1 canvas {
   background: #090911;
 }
 #help .scene {
-  width: 95%;
+  width: 100%;
   object-position: 52% 40%;
   filter: saturate(0.8) contrast(1.14);
   mask-image: linear-gradient(90deg, transparent 2%, #000 43%);
