@@ -436,28 +436,27 @@ h1 svg {
   background: linear-gradient(transparent 58%, #0c0c10e8);
   pointer-events: none;
 }
-.sparks i {
+/* Hero dust and speed lines (hero-fx.js). Dust sits in front of the bottom fade and the medic, under the cards; desktop only. */
+#start .fx {
   position: absolute;
-  height: 3px;
-  transform: rotate(-38deg);
-  background: var(--red);
-  animation: fly 4s linear infinite;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-.sparks i:nth-child(3n) {
-  background: white;
-  height: 1px;
+#start .fx-dust {
+  z-index: 1;
 }
-@keyframes fly {
-  from {
-    translate: -50px 45px;
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  to {
-    translate: 70px -55px;
-    opacity: 0;
+#start .fx-dust canvas {
+  mask-image: linear-gradient(transparent, #000 25%);
+}
+#start .fx canvas {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+@media (max-width: 950px) {
+  #start .fx-dust {
+    display: none;
   }
 }
 #race h2,
@@ -471,7 +470,10 @@ h1 svg {
 }
 .paused *,
 .paused *:before,
-.paused *:after {
+.paused *:after,
+.away *,
+.away *:before,
+.away *:after {
   animation-play-state: paused !important;
   transition: none !important;
 }

@@ -86,7 +86,7 @@ function wheelDust(canvas, race) {
       !document.hidden &&
       !reduce.matches &&
       race.classList.contains('running') &&
-      !document.documentElement.matches('.paused')
+      !document.documentElement.matches('.paused, .away')
     )
       frame = requestAnimationFrame(tick)
   }

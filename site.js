@@ -4,6 +4,15 @@ const timer = document.querySelector('[role=timer]'),
   button = document.querySelector('header > button')
 
 let paused = false
+// Away: the window is unfocused or the tab hidden. Motion stops (site.css and each script check .away)
+// without touching the visitor's own pause. The countdown keeps ticking.
+function syncAway() {
+  root.classList.toggle('away', document.hidden || !document.hasFocus())
+}
+addEventListener('blur', syncAway)
+addEventListener('focus', syncAway)
+document.addEventListener('visibilitychange', syncAway)
+root.classList.toggle('away', document.hidden)
 const detectedZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 function zoneNameAtStart(timeZone) {
   return new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'long' })

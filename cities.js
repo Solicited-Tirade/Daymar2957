@@ -13,7 +13,7 @@ function createGallery(backdrop, reduced) {
     timer,
     revision = 0,
     fade
-  const moving = () => !paused && !reduced.matches && !document.hidden
+  const moving = () => !paused && !root.matches('.away') && !reduced.matches && !document.hidden
 
   function display(image, code, index) {
     // If the pointer moves mid-fade, keep the more visible shot underneath.

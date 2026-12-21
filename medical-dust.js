@@ -79,7 +79,7 @@ function medicalDust(section) {
     cancelAnimationFrame(frame)
     last = 0
     if (!visible || document.hidden) return
-    if (!reduced.matches && !document.documentElement.matches('.paused'))
+    if (!reduced.matches && !document.documentElement.matches('.paused, .away'))
       frame = requestAnimationFrame(animate)
   }
   new ResizeObserver(() => {
