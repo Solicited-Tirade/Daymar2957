@@ -24,7 +24,7 @@ function paintTitle() {
   })
 }
 function renderPaint(mobile, width) {
-  const wear = 0.52
+  const wear = 0.85
   // Resolve fine paint marks before the browser applies the slant and rotation.
   const source = width < 2400 ? document.createElement('canvas') : poster
   source.width = Math.max(2400, width)
@@ -91,14 +91,14 @@ function renderPaint(mobile, width) {
   }
   c.save()
   c.globalCompositeOperation = 'destination-out'
-  for (let i = 0; i < 48000 * wear; i++) {
+  for (let i = 0; i < 98000 * wear; i++) {
     const x = rand() * 2400,
       y = rand() * 1000
     c.globalAlpha = 0.18 + 0.82 * rand()
     const r = 0.5 + rand() ** 7 * 4
     c.fillRect(x, y, r, r * 0.81)
   }
-  for (let i = 0; i < 5100 * wear; i++) {
+  for (let i = 0; i < 5900 * wear; i++) {
     const x = rand() * 2400,
       y = rand() * 1000
     c.globalAlpha = 0.15 + 0.75 * rand()
