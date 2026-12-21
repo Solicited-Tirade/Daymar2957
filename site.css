@@ -498,6 +498,7 @@ header .badge {
   gap: 7px;
 }
 .intro a {
+  position: relative;
   font: 700 clamp(36px, 5.6vw, 115px) / 0.95 Mohave;
   text-transform: uppercase;
   transform: skew(-7deg);
@@ -743,11 +744,71 @@ h2 {
 .intro a:first-child span:before {
   background: white;
 }
-.intro a:hover span {
-  box-shadow: inset 0 -2px white;
+/* Hero cards: checkers sweep in from the outer edge on hover or focus and leave the card red */
+.intro a:after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -2px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--red), var(--red)) 0 0/0% 100% no-repeat,
+    repeating-conic-gradient(#fff 0 25%, #16161b 0 50%) 0 0/0.475em 0.475em;
+  /* Keep the checkers 2px inside the red so they never show along its edge. */
+  padding: 2px;
+  background-clip: border-box, content-box;
+  clip-path: inset(0 100% 0 0);
+  transition:
+    clip-path 0.2s linear,
+    background-size 0.2s linear 0.06s;
 }
-.intro a:hover {
-  border-color: var(--red);
+/* Mirrored, so the right card sweeps right to left. */
+.intro a:last-child:after {
+  transform: scaleX(-1);
+}
+.intro span {
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+.intro a:focus-visible:after {
+  clip-path: inset(0);
+  background-size:
+    100% 100%,
+    0.475em 0.475em;
+}
+.intro a:focus-visible span {
+  background: white;
+  color: var(--red);
+}
+.intro a:first-child:focus-visible span:before {
+  background: var(--red);
+}
+.intro a:last-child:focus-visible span:before {
+  background: repeating-conic-gradient(var(--red) 0 25%, transparent 0 50%) 0 0/0.45em 0.45em;
+}
+@media (hover: hover) {
+  .intro a:hover:after {
+    clip-path: inset(0);
+    background-size:
+      100% 100%,
+      0.475em 0.475em;
+  }
+  .intro a:hover span {
+    background: white;
+    color: var(--red);
+  }
+  .intro a:first-child:hover span:before {
+    background: var(--red);
+  }
+  .intro a:last-child:hover span:before {
+    background: repeating-conic-gradient(var(--red) 0 25%, transparent 0 50%) 0 0/0.45em 0.45em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro a:after,
+  .intro span {
+    transition: none;
+  }
 }
 #race {
   background: #101016;
