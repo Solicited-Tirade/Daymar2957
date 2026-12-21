@@ -223,6 +223,16 @@ function setupCities(board) {
     },
     { threshold: 0.25 },
   ).observe(board)
+  // Fetch the suggested city's first photo while the section is still a screen away.
+  const early = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return
+      early.disconnect()
+      if (!reduced.matches) new Image().src = 'assets/cities/' + suggestion.dataset.code + '.webp'
+    },
+    { rootMargin: '100% 0px' },
+  )
+  early.observe(board)
   reduced.addEventListener('change', sync)
   setupZonePicker(rows, (zone) => {
     updateRaceDate(zone)

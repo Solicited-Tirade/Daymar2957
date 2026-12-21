@@ -50,8 +50,8 @@
           <template
             ><span class="set"
               ><img src="assets/medrunner-logo-white.svg" width="439" height="117" alt="" /><s></s
-              ><img class="day" src="assets/daymar-helmet.webp" width="640" height="735" alt="" /><s></s
-              ><img class="atmo" src="assets/atmo-wordmark-white.webp" width="600" height="196" alt="" /><s></s></span
+              ><img class="day" src="assets/daymar-helmet.webp" width="104" height="120" alt="" /><s></s
+              ><img class="atmo" src="assets/atmo-wordmark-white.webp" width="184" height="60" alt="" /><s></s></span
           ></template>
         </div>
         <h1 aria-label="DAYMAR RALLY 2957">
@@ -66,7 +66,10 @@
         <div class="fx fx-dust" aria-hidden="true"></div>
         <div class="fx fx-lines" aria-hidden="true"></div>
         <div class="subject">
-          <img src="assets/medrunner-medic.webp" fetchpriority="high" alt="Medrunner medic" />
+          <picture>
+            <source media="(max-width: 950px)" srcset="assets/medrunner-medic-mobile.webp" width="1003" height="1539" />
+            <img class="standin" src="assets/medrunner-medic.webp" width="1201" height="1843" fetchpriority="high" alt="Medrunner medic" />
+          </picture>
           <svg id="visor" viewBox="0 0 958 1552" aria-hidden="true">
             <defs>
               <filter id="glass-edge"><feGaussianBlur stdDeviation="0.85" /></filter>
@@ -122,7 +125,7 @@
       <section id="help">
         <img
           loading="lazy"
-          class="scene"
+          class="scene standin"
           src="assets/medrunner-team.webp"
           alt="Medrunner medics standing together in a hangar"
         />
@@ -133,7 +136,17 @@
             <path id="beat" d="M0 37H87l10 -8 10 8h12l10 -34 12 64 11 -45 12 15H500" />
             <use href="#beat" />
           </svg>
-          <p>Medrunner is an official medical team for the Daymar Rally 2957.</p>
+        </div>
+        <div class="blurb">
+          <h3>First rally on duty. Tens of thousands of rescues.</h3>
+          <p>
+            This is our first time as an official medical team for the Daymar Rally, but the work is nothing new. Medrunner
+            has already answered tens of thousands of calls for rescue.
+          </p>
+          <p>
+            Reaching people in bad and dangerous places is what we do. We’ve been doing it for years, and we’re honored to
+            do it for the rally.
+          </p>
         </div>
         <footer class="foot"><a href="#race">Meet the racing side ↓</a></footer>
       </section>
@@ -190,15 +203,22 @@
         </div>
         <div class="story">
           <div class="lamps" aria-hidden="true">
-            <i style="--i: 0"><img src="assets/lamp-classic-on.png" alt="" /></i
-            ><i style="--i: 1"><img src="assets/lamp-classic-on.png" alt="" /></i
-            ><i style="--i: 2"><img src="assets/lamp-classic-on.png" alt="" /></i
-            ><i style="--i: 3"><img src="assets/lamp-classic-on.png" alt="" /></i
-            ><i style="--i: 4"><img src="assets/lamp-classic-on.png" alt="" /></i>
+            <i style="--i: 0"><img src="assets/lamp-classic-on.webp" width="180" height="180" alt="" /></i
+            ><i style="--i: 1"><img src="assets/lamp-classic-on.webp" width="180" height="180" alt="" /></i
+            ><i style="--i: 2"><img src="assets/lamp-classic-on.webp" width="180" height="180" alt="" /></i
+            ><i style="--i: 3"><img src="assets/lamp-classic-on.webp" width="180" height="180" alt="" /></i
+            ><i style="--i: 4"><img src="assets/lamp-classic-on.webp" width="180" height="180" alt="" /></i>
           </div>
           <small class="check">Racing entry</small>
-          <h2>Proud<br />to <em>race</em></h2>
-          <p>Medrunner joins the field at the Daymar Rally 2957.</p>
+          <h2>Proud to <em>race</em></h2>
+          <div class="blurb">
+            <h3>We’ve raced here before.</h3>
+            <p>
+              Medrunner is a long-standing entrant in the Daymar Rally, and this year we line up again. For the first time,
+              our own medics are on duty behind us.
+            </p>
+            <p>Rescue is our job. Racing is something we do for the love of it, and that’s why we keep coming back.</p>
+          </div>
         </div>
         <footer class="foot"><a href="#times">Race day ↓</a></footer>
       </section>
@@ -277,7 +297,7 @@
         <footer class="foot"><span>Daymar Rally 2957</span><a href="#watch">Broadcast ↓</a></footer>
       </section>
       <section id="watch">
-        <img loading="lazy" class="scene" src="assets/daymar-sunset.webp" alt="" />
+        <img loading="lazy" class="scene standin" src="assets/daymar-sunset.webp" alt="" />
         <div class="wash"></div>
         <div class="closing">
           <small class="check">Daymar Rally 2957</small>

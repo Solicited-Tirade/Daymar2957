@@ -77,7 +77,7 @@
 
   const dustCv = canvas(0, 0), lineCv = canvas(0, 0)
   dustBox.append(dustCv); lineBox.append(lineCv)
-  const sprites = puffs()
+  let sprites = null // built on first use: phones never draw dust
   const grainColor = mix(DUST.color, DUST.rimColor, DUST.rim * 0.35)
   const dots = [dot(grainColor, 0.65), dot(grainColor, 0.1)]
   const red = getComputedStyle(hero).getPropertyValue('--red').trim() || '#aa0000'
@@ -99,13 +99,13 @@
     // Far haze: big, soft and slow, drifting half as far (parallax).
     for (let i = 0; i < HAZE.count; i++) {
       const [x, y, f] = spot()
-      parts.push({ k: 'p', img: sprites[i % 4], x, y, s: DUST.size * 2.6 * (0.7 + r() * 0.6), dx: dx * 0.5, dy: dy * 0.5,
+      parts.push({ k: 'p', img: i % 4, x, y, s: DUST.size * 2.6 * (0.7 + r() * 0.6), dx: dx * 0.5, dy: dy * 0.5,
         rot: (r() - 0.5) * 0.5, o: Math.min(1, HAZE.opacity * f), t: DUST.seconds * 1.8 * (0.8 + r() * 0.4), ph: r() })
     }
     // Mid billows.
     for (let i = 0; i < DUST.count; i++) {
       const [x, y, f] = spot()
-      parts.push({ k: 'p', img: sprites[i % 4], x, y, s: DUST.size * (0.55 + r() * 0.9), dx, dy,
+      parts.push({ k: 'p', img: i % 4, x, y, s: DUST.size * (0.55 + r() * 0.9), dx, dy,
         rot: (r() - 0.5) * 0.7, o: Math.min(1, DUST.opacity * (0.6 + r() * 0.8) * f), t: DUST.seconds * (0.7 + r() * 0.6), ph: r() })
     }
     // Near grains: specks thrown faster and falling back; a few large out-of-focus ones.
@@ -114,12 +114,19 @@
       parts.push({ k: 'g', img: dots[big ? 1 : 0], x, y, s: GRAINS.size * (big ? 2.5 + r() * 2 : 0.5 + r()), dx: dx * 1.4, dy: dy * 0.5,
         fall: 20 + r() * 120, o: Math.min(1, GRAINS.opacity * (big ? 0.35 : 0.5 + r() * 0.5) * f), t: DUST.seconds * 0.55 * (0.6 + r() * 0.8), ph: r() })
     }
-    // The dust canvas starts 30% of the hero above the spawn area and fades in at its top (CSS mask),
+    // The dust canvas starts 30% of the hero above the spawn area and fades in over its top quarter,
     // so less of the hero repaints and the clipped haze has no edge.
     const top = Math.max(0, Math.min((DUST.top / 100 - 0.3) * H, H - (HAZE.bandHeight / 100) * H))
     dust = phone.matches ? null : { parts, bandH: (HAZE.bandHeight / 100) * H, W, H, top }
     dustCv.style.top = top + 'px'; dustCv.style.height = H - top + 'px'
     dustCv.width = dust ? Math.round(W * DUST.scale) : 0; dustCv.height = dust ? Math.round((H - top) * DUST.scale) : 0
+    if (dust) {
+      const g = dustCv.getContext('2d')
+      dust.band = g.createLinearGradient(0, H, 0, H - dust.bandH)
+      dust.band.addColorStop(0, DUST.color); dust.band.addColorStop(1, DUST.color + '00')
+      dust.fade = g.createLinearGradient(0, 0, 0, dustCv.height / 4)
+      dust.fade.addColorStop(0, '#000'); dust.fade.addColorStop(1, '#0000')
+    }
 
     const ls = []
     for (let i = 0; i < LINES.count; i++)
@@ -131,19 +138,23 @@
   }
 
   function clear() {
-    lineCv.getContext('2d').clearRect(0, 0, lineCv.width, lineCv.height)
-    dustCv.getContext('2d').clearRect(0, 0, dustCv.width, dustCv.height)
+    for (const c of [lineCv, dustCv]) {
+      const g = c.getContext('2d')
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height)
+    }
   }
 
   const ang = (LINES.angle * Math.PI) / 180, cos = Math.cos(ang), sin = Math.sin(ang), k = LINES.scale
-  let last = 0, visible = true
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero)
+  let last = 0, visible = false, raf = 0
   function frame(now) {
-    requestAnimationFrame(frame)
+    raf = requestAnimationFrame(frame)
     // Draw once per slot of a 30 fps clock counted from page start: the same slots the sash moves on.
     const slot = Math.floor(now / (1000 / FPS) + 0.1)
-    if (!visible || still.matches || root.matches('.paused, .away') || slot === last) return
+    if (slot === last) return
     last = slot
+    draw(now)
+  }
+  function draw(now) {
     const t = now / 1000
 
     // Speed lines, right to left. A 1px line on the half-resolution canvas is one canvas pixel at half strength.
@@ -158,11 +169,10 @@
 
     const d = dust
     if (!d) return
+    sprites ??= puffs()
     const g = dustCv.getContext('2d')
     g.setTransform(DUST.scale, 0, 0, DUST.scale, 0, -d.top * DUST.scale); g.clearRect(0, d.top, d.W, d.H)
-    const band = g.createLinearGradient(0, d.H, 0, d.H - d.bandH)
-    band.addColorStop(0, DUST.color); band.addColorStop(1, DUST.color + '00')
-    g.globalAlpha = HAZE.band * (0.85 + 0.15 * Math.sin(t * 0.9)); g.fillStyle = band
+    g.globalAlpha = HAZE.band * (0.85 + 0.15 * Math.sin(t * 0.9)); g.fillStyle = d.band
     g.fillRect(0, d.H - d.bandH, d.W, d.bandH)
     for (const q of d.parts) {
       const u = (t / q.t + q.ph) % 1
@@ -171,18 +181,38 @@
         const a = u < 0.18 ? u / 0.18 : u < 0.55 ? lerp(1, 0.8, (u - 0.18) / 0.37) : lerp(0.8, 0, (u - 0.55) / 0.45)
         g.globalAlpha = q.o * a
         g.save(); g.translate(q.x + q.dx * e, q.y + q.dy * e); g.rotate(q.rot * e)
-        g.drawImage(q.img, -sz / 2, -sz / 2, sz, sz); g.restore()
+        g.drawImage(sprites[q.img], -sz / 2, -sz / 2, sz, sz); g.restore()
       } else {
         const e = easeOut(u, 2), a = u < 0.1 ? u / 0.1 : u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3
         g.globalAlpha = q.o * a
         g.drawImage(q.img, q.x + q.dx * e - q.s / 2, q.y + q.dy * e + q.fall * e * e - q.s / 2, q.s, q.s)
       }
     }
+    // Fade in over the top quarter.
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'
+    g.fillStyle = d.fade; g.fillRect(0, 0, dustCv.width, dustCv.height / 4)
+    g.globalCompositeOperation = 'source-over'
   }
 
+  // Run the loop only while something can draw.
+  function sync() {
+    const run = visible && !document.hidden && !still.matches && !root.matches('.paused, .away')
+    if (run && !raf) raf = requestAnimationFrame(frame)
+    if (!run && raf) { cancelAnimationFrame(raf); raf = 0 }
+  }
+  // The -1px margin keeps a section that only touches the screen edge from counting as on screen.
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync() }, { rootMargin: '-1px 0px' }).observe(hero)
+  new MutationObserver(sync).observe(root, { attributeFilter: ['class'] })
+  document.addEventListener('visibilitychange', sync)
+
+  // Resizing clears the canvases, so redraw the still frame when paused.
+  function relayout() {
+    layout()
+    if (visible && !raf && !still.matches) draw(performance.now())
+  }
   layout()
   let rz
-  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(layout, 150) }).observe(hero)
-  still.addEventListener('change', clear)
-  requestAnimationFrame(frame)
+  new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(relayout, 150) }).observe(hero)
+  still.addEventListener('change', () => { clear(); sync() })
+  sync()
 })()

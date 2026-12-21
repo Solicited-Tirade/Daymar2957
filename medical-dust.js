@@ -26,6 +26,7 @@ function medicalDust(section) {
     visible = false
 
   const photo = section.querySelector('.scene')
+  const narrow = matchMedia('(max-width: 950px)')
   let placement
   function draw() {
     if (!width || !height) return
@@ -46,7 +47,7 @@ function medicalDust(section) {
     const w = width,
       h = height,
       t = time * 0.78 * (front ? 1.26 : 0.74) + (front ? 13 : 0),
-      phone = w <= 950
+      phone = narrow.matches
     ctx.fillStyle = 'rgb(255,220,182)'
     const count = front ? 56 : 210
     for (let j = 0; j < count; j++) {
@@ -54,12 +55,15 @@ function medicalDust(section) {
       const p = (u + t * (0.048 + 0.095 * z)) % 1
       const x = (1 - p) * w,
         y = (0.92 - v * (phone ? 0.39 : 0.65) - 0.14 * p + 0.025 * Math.sin(t * 1.3 + f * 32)) * h
+      // Fade in from the text side: across from 19% to 48% of the width, or down from 36% to 58% on phones.
+      const fade = phone ? (y / h - 0.36) / 0.22 : (x / w - 0.19) / 0.29
+      if (fade <= 0) continue
       const r = (front ? 10 : 6) * (0.15 + 0.47 * z * z) * (phone ? 0.66 : 1)
 
       ctx.save()
       ctx.translate(x, y)
       ctx.rotate(f * 7 + t * (0.25 + v))
-      ctx.globalAlpha = (front ? 0.48 : 0.74) * (0.4 + 0.6 * f) * Math.sin(p * Math.PI)
+      ctx.globalAlpha = (front ? 0.48 : 0.74) * (0.4 + 0.6 * f) * Math.sin(p * Math.PI) * Math.min(1, fade)
       ctx.beginPath()
       ctx.ellipse(0, 0, r, r * (0.36 + 0.39 * v), 0, 0, Math.PI * 2)
       ctx.fill()
@@ -82,7 +86,10 @@ function medicalDust(section) {
     if (!reduced.matches && !document.documentElement.matches('.paused, .away'))
       frame = requestAnimationFrame(animate)
   }
-  new ResizeObserver(() => {
+  // Size the canvas when the section first comes on screen, then again after each resize settles.
+  let sized = false,
+    settle
+  function size() {
     const scale = Math.min(devicePixelRatio, 1.5, 1920 / section.clientWidth)
     width = section.clientWidth
     height = section.clientHeight
@@ -103,11 +110,24 @@ function medicalDust(section) {
     canvas.height = height * scale
     ctx.scale(scale, scale)
     draw()
+  }
+  new ResizeObserver(() => {
+    if (!sized) return
+    clearTimeout(settle)
+    settle = setTimeout(size, 150)
   }).observe(section)
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting
-    syncDust()
-  }).observe(section)
+  // The -1px margin keeps the section from counting as on screen when it only touches the edge.
+  new IntersectionObserver(
+    ([e]) => {
+      visible = e.isIntersecting
+      if (visible && !sized) {
+        sized = true
+        size()
+      }
+      syncDust()
+    },
+    { rootMargin: '-1px 0px' },
+  ).observe(section)
   new MutationObserver(syncDust).observe(document.documentElement, { attributeFilter: ['class'] })
   reduced.addEventListener('change', syncDust)
   document.addEventListener('visibilitychange', syncDust)

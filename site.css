@@ -54,6 +54,7 @@ html {
 body,
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
@@ -85,7 +86,6 @@ button {
   height: 36px;
   cursor: pointer;
 }
-nav a:hover,
 .links a:hover,
 .foot a:hover {
   text-decoration: underline;
@@ -114,7 +114,6 @@ nav,
   gap: 1.3vw;
 }
 header {
-  backdrop-filter: blur(20px);
   border-bottom: 1px solid #ffffff24;
   position: fixed;
   z-index: 10;
@@ -123,13 +122,12 @@ header {
   width: 94%;
   justify-content: space-between;
   padding: 12px 2vw;
-  background: #0c0c10bf;
+  background: #0c0c10eb;
 }
 .marks .logo {
   width: 170px;
 }
 small,
-nav,
 .links,
 .date,
 .foot {
@@ -151,15 +149,6 @@ small {
   letter-spacing: 0.09em;
   margin-top: 4px;
   font-variant-numeric: tabular-nums;
-}
-nav a {
-  padding: 9px 0;
-  color: #c6c6ce;
-  border-bottom: 2px solid transparent;
-}
-nav [aria-current] {
-  border-color: var(--red);
-  color: white;
 }
 .badge {
   display: inline-flex;
@@ -189,6 +178,17 @@ section {
 #start {
   height: max(100svh, 720px);
   padding: 0;
+}
+/* Tiny previews hold the place of the lazy photos until they load. */
+.scene.standin {
+  background-position: center;
+  background-size: cover;
+}
+#help .scene.standin {
+  background-image: url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASogABIAPu1mqk2ppaQiMAgBMB2JZwAAYdVURNueKRKi1T4Z7T/mWy0nAAD+8X5swasXyl3ZB3IwuY/NztuIuU3Q9dP7KS82+WRiZ+9vC16erjsITqTLXll6p7+AIrpr7eDapF7hA3HUywa7i7IKOF10nBqVWQBsO3i6bpQgFOCClf+5P1amn5SI+bWhlys/nWAAAA==);
+}
+#watch .scene.standin {
+  background-image: url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASogAAkAPu1krU2ppaSiMAgBMB2JQBOgA9Ea5Rg9Lunv1MAA/sXhQ6DHyHx/0ixDE1MG8G+ZwIUCn/L7RuYEj2hi6IR9xl5OGEHnMhk9ugbiOELOdud23ppvIy6AYwTm7EbIjmMb1HOUbEtYAAA=);
 }
 #start:before,
 .scene,
@@ -224,10 +224,20 @@ h1 svg {
   position: absolute;
   pointer-events: none;
 }
-.subject img {
-  width: 100%;
+.subject picture {
   display: block;
-  filter: drop-shadow(0 32px 24px #0009);
+}
+/* The medic images carry their shadow and red glow (baked). The margins pull the glow outside
+   the box, so the box, and the visor over it, stay the size of the medic. */
+.subject img {
+  display: block;
+  max-width: none;
+  width: 125.37%;
+  height: auto;
+  margin: -8.13% 0 -22.24% -13.14%;
+}
+.subject img.standin {
+  background: url(data:image/webp;base64,UklGRloDAABXRUJQVlA4WAoAAAAQAAAAFwAAJAAAQUxQSJMBAAABkLNtmyHZ6t+vdo9t27YZ2YhsM7JtRYrM1LYj27bdV9X3BlXdc52ImADEG/gGKQsKDZzUrwgkFYNOz0k+bQSTTCTbNUY24rksIinU+uqU6j5XQiJJR5OISsf7ZRIZoPg6p6Tl3lyJkGHIcypJxxO5jIkRtLlCWvqWayEmIJJ+iZEyqO7vcIQFVV5bZazy18UhkMB6WiZUMqoNA4OqP1STUCPOC8yiZXKrpzNBBJMjl4Lj86Je14iaTLkjP8RgHC1TGW0EBuPpkil/dYa3XG0yywslIRAsZwqOqzNCAGl9ky6J470WAj/HgE90CSy3Z4d4KDT9IzXJsUwxpuTER9QYx3v5YiD5h3ylhlRfNIEJGXSJlLGWB42ExOyhjVP93QTGE5R4TRdHy7UhgxYRlaQL6ZlMkEAvKkm+cp7j63IxY9Sq6t+rTn3LIUgLLKb/aS9jN8EAEJn58ePnT18uz3n35fPnz58/ftqYDl+qDx41ctToDrV6jx7lD6ufIYD0LFmzZs2aMS1z1mCWdPx/EREAEgYAAFZQOCCgAQAAMAgAnQEqGAAlAD7tZqhPKaWjoiqsATAdiWwAtujaOoLsA3jfyQE8+ghdx7jMGqQzuR1FjW0X6pxLLR15N8iGPIpKe2+0v0l98UgA/tle0JyCU/8BffaQRcbKIP87fTn9v2S4rhJZZw+ePIe2nBfxgN6hrrxdvLksLqmQxKwnBnHIFIMe5pi0UE2vTtZa3TIEfnMvt9H47IvT/JRv7AZMxm05yalCYb5fxogoH/6gB5uTc4XTsyE/2K5OtahybuIT1DRsEWLbJL0/B9ehkvLvSZdKCGVD5QcWtIxRytTqj4pwtqtPiCpfDEhnKxhux2J75fdh8VobJYENJOBHhkQ0uaQJkLEhWNx4zOd+aPuzsl+xYNWTp0/ElYhqiCavWOXGmJipFCuPmnFbgjd1QLrbmwcacU2YmY2UAWBmybwS9fATP6N/tWC1FHGVc0PGtYQCFrKL5OPTQfT+GU16HmK6ECetS/+4jgQJqTPI8gZxTM8/FPFfRa1x5fwJzA5vYNYhZinkGVhUmgo+P5PMCaTPkwfqONpbIhz3+hyYqEySAAA=) 0 0/100% 100%;
 }
 
 .intro {
@@ -241,10 +251,10 @@ h1 svg {
 .check:before {
   content: '';
   display: inline-block;
-  width: 32px;
-  height: 12px;
-  margin-right: 12px;
-  background: repeating-conic-gradient(#fff 0 25%, transparent 0 50%) 0 0/8px 8px;
+  width: 1.35em;
+  height: 0.675em;
+  margin-right: 0.5em;
+  background: repeating-conic-gradient(#fff 0 25%, transparent 0 50%) 0 0/0.45em 0.45em;
 }
 .story {
   position: relative;
@@ -320,14 +330,12 @@ h2 {
   .marks .logo {
     width: 140px;
   }
-  nav,
   .links,
   .date {
     font-size: 11px;
     letter-spacing: 0;
   }
-  .links,
-  nav {
+  .links {
     gap: 12px;
   }
 }
@@ -359,9 +367,6 @@ h2 {
     grid-row: 2;
     grid-column: 1/-1;
     justify-content: space-between;
-  }
-  nav a {
-    padding: 4px 0;
   }
   #start {
     height: max(100svh, 770px);
@@ -427,7 +432,6 @@ h1 svg {
   left: 50%;
   top: 17%;
   transform: translateX(-50%);
-  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--red) 60%, transparent));
 }
 #start:after {
   content: '';
@@ -445,9 +449,6 @@ h1 svg {
 }
 #start .fx-dust {
   z-index: 1;
-}
-#start .fx-dust canvas {
-  mask-image: linear-gradient(transparent, #000 25%);
 }
 #start .fx canvas {
   position: absolute;
@@ -473,7 +474,10 @@ h1 svg {
 .paused *:after,
 .away *,
 .away *:before,
-.away *:after {
+.away *:after,
+section:not(.onscreen) *,
+section:not(.onscreen) *:before,
+section:not(.onscreen) *:after {
   animation-play-state: paused !important;
   transition: none !important;
 }
@@ -575,7 +579,7 @@ h2 {
   stroke-width: 5;
   filter: drop-shadow(0 0 5px var(--red));
   stroke-dasharray: 140 600;
-  animation: trace 3s linear infinite;
+  animation: trace 3s steps(90) infinite;
 }
 @keyframes trace {
   from {
@@ -594,11 +598,12 @@ h2 {
 }
 .lamps i {
   width: clamp(48px, 4.3vw, 90px);
-  background: url(assets/lamp-classic-off.png) center/contain;
+  background: center/contain;
 }
 .lamps img {
   display: block;
   width: 100%;
+  height: auto;
 }
 @keyframes signal {
   0%,
@@ -718,6 +723,7 @@ h2 {
   }
   #watch .scene {
     object-position: 65% center;
+    background-position: 65% center;
   }
   #watch {
     align-items: flex-start;
@@ -751,9 +757,6 @@ h2 {
   font-style: normal;
   color: var(--red);
 }
-#race .story p {
-  max-width: 26ch;
-}
 .terrain {
   position: absolute;
   inset: 0;
@@ -767,9 +770,9 @@ h2 {
 }
 .car {
   position: absolute;
-  right: -2%;
-  width: min(76vw, 125vh);
-  top: 51%;
+  right: 5%;
+  width: min(68vw, 118vh);
+  top: 59%;
   transform: translateY(-50%);
   z-index: -2;
 }
@@ -803,19 +806,6 @@ h2 {
   opacity: 0.91;
 }
 @media (max-width: 950px) {
-  .car {
-    width: min(106vw, 80vh);
-    right: 50%;
-    transform: translate(50%, -50%);
-    top: 72%;
-  }
-  .terrain {
-    top: 41%;
-    mask-image: linear-gradient(transparent, black 36%);
-  }
-  #race .story p {
-    max-width: 32ch;
-  }
   #race .track {
     transform: perspective(165vw) rotateX(48deg) rotateZ(-29deg);
   }
@@ -824,21 +814,10 @@ h2 {
   }
 }
 
-#race h2 {
-  font-size: clamp(78px, 9vw, 194px);
-  line-height: 0.85;
-  letter-spacing: -0.055em;
-  margin: 20px 0;
-}
-
 #race .terrain {
   scale: 1.02;
 }
 @media (max-width: 950px) {
-  #race h2 {
-    font-size: min(16.5vw, 98px);
-    margin: 15px 0;
-  }
   #race .track:before {
     background-size: 10vw 10vw;
   }
@@ -854,31 +833,11 @@ h2 {
 #race .drift {
   display: block;
   position: absolute;
-  left: 0;
+  left: 12.5%;
   top: 0;
-  width: 150%;
-  height: 200%;
+  width: 100%;
+  height: 133.333%;
   pointer-events: none;
-}
-@media (max-width: 600px) and (max-height: 700px) {
-  #race {
-    padding-top: 118px;
-    min-height: max(100svh, 590px);
-  }
-  #race h2 {
-    font-size: min(14vw, 8svh);
-    margin: 10px 0;
-  }
-  #race .lamps {
-    margin-bottom: 8px;
-  }
-  #race .lamps i {
-    width: 11vw;
-  }
-  #race .car {
-    top: 74%;
-    width: min(100vw, 62svh);
-  }
 }
 
 #race .ridge {
@@ -888,15 +847,15 @@ h2 {
 }
 #race .terrain:after {
   background:
-    linear-gradient(90deg, #0e0e14 4%, #0e0e14ed 22%, transparent 53%),
-    linear-gradient(#06061288, transparent 38%, transparent 76%, #130f18bd);
+    linear-gradient(90deg, #0e0e14cc, transparent 45%),
+    linear-gradient(#07070ce0, #07070c70 42%, transparent 62%, #130f18d0);
 }
 #race .car image {
   filter: sepia(0.17) brightness(1.09);
 }
 @media (max-width: 950px) {
   #race .terrain:after {
-    background: linear-gradient(transparent 70%, #101016da);
+    background: linear-gradient(#07070cd0, #07070c50 var(--car-mid), #101016f2 var(--car-end));
   }
 }
 #race .ridge {
@@ -906,12 +865,12 @@ h2 {
 #race .ground-shadow {
   opacity: 0.94;
 }
+#race.ready .lamps i {
+  background-image: url(assets/lamp-classic-off.webp);
+}
 #race.running .lamps img {
   animation: signal 5s linear infinite backwards;
   animation-delay: calc(var(--i) * 0.45s);
-}
-#race .ridge canvas {
-  filter: blur(0.45px);
 }
 
 #race .terrain {
@@ -925,11 +884,14 @@ h2 {
   left: -4%;
   top: -3%;
   opacity: 0.34;
-  background: url(assets/daymar-ridges.webp) center/100% 100% no-repeat;
+  background: center/100% 100% no-repeat;
   mask-image:
     linear-gradient(transparent, black 10%, black 46%, transparent 56%),
     linear-gradient(90deg, transparent, black 10%, black 89%, transparent);
   mask-composite: intersect;
+}
+#race.ready .terrain:before {
+  background-image: url(assets/daymar-ridges.webp);
 }
 @media (max-width: 950px) {
   #race .terrain:before {
@@ -1229,7 +1191,6 @@ h1 canvas {
 .city-photos {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
 }
 .city-scenes figure {
   position: absolute;
@@ -1258,11 +1219,9 @@ h1 canvas {
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  filter: saturate(0.55) contrast(1.12);
 }
 .city-scenes figure:not([data-photo='1']) img {
   object-position: var(--focus, 50% 50%);
-  filter: saturate(0.58) contrast(1.1) brightness(var(--exposure, 1));
 }
 .city-scenes [data-code='lon'][data-photo='4'] {
   --focus: 66% 48%;
@@ -1274,12 +1233,10 @@ h1 canvas {
 
 .city-scenes [data-code='tyo'][data-photo='4'] {
   --focus: 58% 48%;
-  --exposure: 1.85;
 }
 
 .city-scenes [data-code='syd'][data-photo='3'] {
   --focus: 48% 50%;
-  --exposure: 1.45;
 }
 
 .city-scenes [data-code='rio'][data-photo='3'] {
@@ -1292,7 +1249,6 @@ h1 canvas {
 
 .city-scenes [data-code='mex'][data-photo='4'] {
   --focus: 68% 55%;
-  --exposure: 1.18;
 }
 .city-scenes [data-code='mex'][data-photo='3'] {
   --focus: 49% 43%;
@@ -1316,7 +1272,6 @@ h1 canvas {
 
 .city-scenes [data-code='lax'][data-photo='3'] {
   --focus: 65% 50%;
-  --exposure: 2.2;
 }
 
 .city-scenes [data-code='lax'][data-photo='4'] {
@@ -1333,7 +1288,6 @@ h1 canvas {
 
 .city-scenes [data-code='nbo'][data-photo='3'] {
   --focus: 43% 52%;
-  --exposure: 1.32;
 }
 
 .city-scenes [data-code='dxb'][data-photo='2'] {
@@ -1370,31 +1324,25 @@ h1 canvas {
 }
 .city-scenes [data-code='nbo'][data-photo='2'] {
   --focus: 40% 68%;
-  --exposure: 1.18;
 }
 .city-scenes [data-code='nyc'][data-photo='3'] {
   --focus: 60% 60%;
-  --exposure: 1.45;
 }
 .city-scenes [data-code='par'][data-photo='2'] {
   --focus: 55% 63%;
 }
 .city-scenes [data-code='sin'][data-photo='3'] {
   --focus: 30% 62%;
-  --exposure: 1.25;
 }
 .city-scenes [data-code='sin'][data-photo='4'] {
   --focus: 45% 58%;
-  --exposure: 1.65;
 }
 .city-scenes [data-code='tyo'][data-photo='2'] {
   --focus: 42% 60%;
-  --exposure: 1.55;
 }
 /* Keep landmarks in view as the backdrop crops to portrait screens. */
 .city-scenes [data-code='akl'][data-photo='1'] img {
   object-position: 74% 50%;
-  filter: saturate(0.65) contrast(1.08) brightness(1.65);
 }
 .city-scenes [data-code='bom'][data-photo='1'] img {
   object-position: 65% 49%;
@@ -1413,14 +1361,11 @@ h1 canvas {
 }
 .city-scenes [data-code='rio'][data-photo='1'] img {
   object-position: 73% 42%;
-  filter: saturate(0.65) contrast(1.12) brightness(1.26);
 }
 .city-scenes [data-code='sin'][data-photo='1'] img {
   object-position: 44% 42%;
-  filter: saturate(0.55) contrast(1.12) brightness(1.22);
 }
 .city-scenes [data-code='nyc'][data-photo='1'] img {
-  filter: saturate(0.55) contrast(1.12) brightness(1.95);
   object-position: 55% 75%;
 }
 .city-scenes [data-code='lon'][data-photo='1'] img {
@@ -1428,9 +1373,6 @@ h1 canvas {
 }
 .city-scenes [data-code='par'][data-photo='1'] img {
   object-position: 28% 50%;
-}
-.city-scenes [data-code='tyo'][data-photo='1'] img {
-  filter: saturate(0.55) contrast(1.12) brightness(1.32);
 }
 
 .board .row {
@@ -1680,9 +1622,6 @@ h1 canvas {
   letter-spacing: -0.055em;
   font-size: clamp(78px, 9vw, 190px);
 }
-#help .story p {
-  max-width: 29ch;
-}
 #help .foot {
   z-index: 3;
 }
@@ -1696,6 +1635,7 @@ h1 canvas {
 #help .scene {
   width: 100%;
   object-position: 52% 40%;
+  background-position: 52% 40%;
   filter: saturate(0.8) contrast(1.14);
   mask-image: linear-gradient(90deg, transparent 2%, #000 43%);
 }
@@ -1721,7 +1661,8 @@ h1 canvas {
     );
   opacity: 0.55;
 }
-#help .tag {
+#help .tag,
+#race .check {
   font-size: clamp(18px, 1.55vw, 30px);
   background: var(--red);
   padding: 0.23em 0.52em;
@@ -1741,18 +1682,19 @@ h1 canvas {
     margin: -10px 0 6px;
   }
   #help .scene {
-    top: auto;
-    width: 100%;
-    height: 59%;
-    mask-image: linear-gradient(transparent, #000 26%);
+    top: 230px;
+    height: calc(80px + 92vw);
+    mask-image: linear-gradient(transparent, #000 26%, #000 80%, transparent);
     object-position: 58% center;
+    background-position: 58% center;
   }
   #help:before {
-    background: linear-gradient(transparent 73%, #07070d);
+    background: none;
   }
   #help:after {
-    top: 39%;
-    mask-image: linear-gradient(transparent, black 26%);
+    inset: 230px 0 auto;
+    height: calc(80px + 92vw);
+    mask-image: linear-gradient(transparent, black 26%, black 80%, transparent);
   }
 }
 
@@ -1766,12 +1708,6 @@ h1 canvas {
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  mask-image: linear-gradient(90deg, transparent 19%, black 48%);
-}
-@media (max-width: 950px) {
-  .medical-dust {
-    mask-image: linear-gradient(transparent 36%, black 58%);
-  }
 }
 
 .city-guide {
@@ -2100,5 +2036,291 @@ h1 canvas {
 @media (prefers-reduced-motion: reduce) {
   .marks:is(:hover, :focus-visible) .logo {
     animation: none;
+  }
+}
+
+/* Header menu: one mark per section, and the current section is larger */
+nav {
+  gap: 24px;
+  font: 600 21px/1 Mohave;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  color: #9a9aa4;
+  white-space: nowrap;
+  transition:
+    font-size 0.2s,
+    color 0.2s;
+}
+nav a:hover {
+  color: white;
+}
+nav a:before {
+  content: '';
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: #85858f;
+  transition:
+    width 0.2s,
+    height 0.2s;
+}
+nav a[href='#start']:before {
+  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 50% 50%);
+}
+nav a[href='#help']:before {
+  clip-path: polygon(
+    35% 0,
+    65% 0,
+    65% 35%,
+    100% 35%,
+    100% 65%,
+    65% 65%,
+    65% 100%,
+    35% 100%,
+    35% 65%,
+    0 65%,
+    0 35%,
+    35% 35%
+  );
+}
+nav a[href='#race']:before {
+  width: 22px;
+  background: repeating-conic-gradient(#85858f 0 25%, transparent 0 50%) 0 0/7.5px 7.5px;
+}
+nav a[href='#times']:before {
+  border-radius: 50%;
+  background: conic-gradient(#33333a 0 25%, #85858f 0);
+}
+nav a[href='#watch']:before {
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+nav [aria-current] {
+  font-size: 30px;
+  font-weight: 700;
+  padding: 5px 0;
+  color: white;
+  box-shadow: 0 3px var(--red);
+}
+nav [aria-current]:before {
+  width: 21px;
+  height: 21px;
+  background-color: var(--red);
+}
+nav a[aria-current][href='#race']:before {
+  width: 30px;
+  height: 20px;
+  background: repeating-conic-gradient(#fff 0 25%, transparent 0 50%) 0 0/10px 10px;
+}
+nav a[aria-current][href='#times']:before {
+  background: conic-gradient(#33333a 0 25%, var(--red) 0);
+}
+@media (max-width: 1300px) {
+  nav {
+    gap: 14px;
+    font-size: 17px;
+  }
+  nav a {
+    gap: 6px;
+  }
+  nav [aria-current] {
+    font-size: 23px;
+  }
+}
+@media (min-width: 951px) and (max-width: 1180px) {
+  .date-trigger {
+    white-space: nowrap;
+  }
+  nav {
+    gap: 11px;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+  nav a {
+    gap: 4px;
+  }
+  nav a:before {
+    scale: 0.8;
+  }
+  nav [aria-current] {
+    font-size: 20px;
+  }
+}
+@media (min-width: 951px) and (max-width: 1020px) {
+  nav a:not([aria-current]):before {
+    display: none;
+  }
+}
+/* Phones: only the current section keeps its mark */
+@media (max-width: 600px) {
+  nav {
+    gap: 6px;
+    font-size: clamp(13px, 4.1vw, 17px);
+    letter-spacing: 0.02em;
+  }
+  nav a {
+    padding: 6px 0;
+  }
+  nav a:not([aria-current]):before {
+    display: none;
+  }
+  nav [aria-current] {
+    font-size: 1.25em;
+    padding: 3px 0;
+  }
+  nav [aria-current]:before {
+    width: 14px;
+    height: 14px;
+  }
+  nav a[aria-current][href='#race']:before {
+    width: 18px;
+    height: 12px;
+    background-size: 6px 6px;
+  }
+}
+
+/* Medical and Racing text */
+h3 {
+  font: 700 clamp(28px, 2.35vw, 52px) / 1.02 Mohave;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.blurb p {
+  font: 500 clamp(15px, 1.2vw, 23px) / 1.5 system-ui;
+  text-shadow: 0 1px 5px black;
+  text-wrap: pretty;
+}
+.blurb p {
+  margin-top: 12px;
+}
+.blurb p + p {
+  margin-top: 0.75em;
+}
+.blurb {
+  position: relative;
+  isolation: isolate;
+  padding: 28px 40px 30px 46px;
+}
+/* Both cards end 11% above the bottom of the section. */
+#help .blurb {
+  position: absolute;
+  z-index: 2;
+  right: var(--edge);
+  bottom: 11%;
+  width: max(36vw, 420px);
+}
+.blurb:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #09090f;
+  border-bottom: 3px solid var(--red);
+  transform: skewX(-7deg);
+  box-shadow: 0 14px 34px #0009;
+}
+/* A second layer behind the card: browsers can miss a pixel when drawing a slanted box. */
+.blurb:after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -2;
+  background: #09090f;
+  transform: skewX(-7deg);
+}
+/* The heading sits between the terrain and the car, so .story must not form a stacking context:
+   no z-index, transform or entrance animation on it. */
+#race .story {
+  position: static;
+  animation: none;
+  align-self: flex-end;
+  width: max(33vw, 370px);
+  margin-bottom: calc(11vh - 85px);
+}
+#race h2 {
+  position: absolute;
+  z-index: -3;
+  left: 3.2vw;
+  top: max(12.5vh, 108px);
+  margin: 0;
+  font-size: min(17.4vw, 32vh);
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-shadow: 0 10px 50px #0007;
+}
+#race h2 em {
+  color: #c00505;
+}
+#race .lamps {
+  margin-bottom: 12px;
+}
+#race .lamps i {
+  width: 3.4vw;
+}
+#race .blurb {
+  margin-top: 14px;
+}
+@media (max-width: 950px) {
+  #help {
+    flex-direction: column;
+  }
+  .blurb {
+    padding: 22px 26px 24px 30px;
+  }
+  #help .blurb {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 16px);
+    margin: 48vw auto 0;
+  }
+  #race .blurb {
+    margin: 14px 8px 0;
+  }
+  .blurb:before,
+  .blurb:after {
+    transform: skewX(-3deg);
+  }
+  /* Heading, then the car driving out of it, then the text */
+  #race {
+    --car: min(104vw, 100svh);
+    --head: 118px;
+    --car-top: calc(var(--head) + 7vw);
+    --car-mid: calc(var(--car-top) + var(--car) * 0.35);
+    --car-end: calc(var(--car-top) + var(--car) * 0.66);
+    padding-top: calc(var(--car-top) + var(--car) * 0.59);
+  }
+  @media (min-width: 601px) {
+    #race {
+      --head: 138px;
+    }
+  }
+  #race .story {
+    align-self: flex-start;
+    width: 100%;
+    margin-bottom: 0;
+  }
+  #race h2 {
+    top: var(--head);
+    font-size: 17.4vw;
+  }
+  #race .car {
+    top: var(--car-top);
+    right: 50%;
+    width: var(--car);
+    transform: translateX(50%);
+  }
+  #race .lamps {
+    margin-bottom: 12px;
+  }
+  #race .lamps i {
+    width: min(9vw, 52px);
   }
 }

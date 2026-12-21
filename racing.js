@@ -17,8 +17,26 @@ function wheelDust(canvas, race) {
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const particles = Array.from({ length: v.count }, () => [random(), random(), random(), random(), random()])
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  // The canvas covers only the wake: x 100-900 and y 0-600 of the car's 800 x 450 units (site.css).
+  const X = 100,
+    W = 800,
+    H = 600
+  // Soft haze puffs drawn from two sprites instead of a new gradient per puff and frame.
+  const puff = (from, to) => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 128
+    const g = c.getContext('2d'),
+      gradient = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+    gradient.addColorStop(0, from)
+    gradient.addColorStop(1, to)
+    g.fillStyle = gradient
+    g.fillRect(0, 0, 128, 128)
+    return c
+  }
+  const wake = puff('#ffcf97', '#ffcf9700'),
+    haze = puff('#ffbd80', '#ffbc7900')
   function draw() {
-    ctx.clearRect(0, 0, 1200, 900)
+    ctx.clearRect(X, 0, W, H)
     // Only the three visible contact patches throw grains.
     trail(441, 414, 0)
     trail(638, 278, 1)
@@ -31,12 +49,8 @@ function wheelDust(canvas, race) {
       const x = t * v.distance * 0.94,
         y = -t * (108 + v.lift) + Math.sin(t * 7) * 9
       const r = 22 + t * (26 + v.spread * 0.58)
-      const haze = ctx.createRadialGradient(x, y, 0, x, y, r)
-      haze.addColorStop(0, '#ffcf97')
-      haze.addColorStop(1, '#ffcf9700')
       ctx.globalAlpha = v.wisp * v.mist * 0.000035 * Math.sin(Math.PI * t)
-      ctx.fillStyle = haze
-      ctx.fillRect(x - r, y - r, r * 2, r * 2)
+      ctx.drawImage(wake, x - r, y - r, r * 2, r * 2)
     }
     ctx.restore()
   }
@@ -50,12 +64,8 @@ function wheelDust(canvas, race) {
       const r = 23 + t * (v.spread + 10)
       const x = t * v.distance * 0.86,
         y = descent * t * 0.86
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r)
-      g.addColorStop(0, '#ffbd80')
-      g.addColorStop(1, '#ffbc7900')
       ctx.globalAlpha = v.mist * 0.0045 * Math.sin(Math.PI * t) ** 0.65 * (1.5 - t)
-      ctx.fillStyle = g
-      ctx.fillRect(x - r, y - r, r * 2, r * 2)
+      ctx.drawImage(haze, x - r, y - r, r * 2, r * 2)
     }
     ctx.fillStyle = '#ffd299'
     for (let i = side; i < v.count; i += 3) {
@@ -94,14 +104,29 @@ function wheelDust(canvas, race) {
   for (const node of [race, document.documentElement]) observer.observe(node, { attributeFilter: ['class'] })
   document.addEventListener('visibilitychange', sync)
   reduce.addEventListener('change', sync)
-  new ResizeObserver(() => {
-    const scale = Math.min(2, (canvas.clientWidth * devicePixelRatio) / 1200)
-    canvas.width = 1200 * scale
-    canvas.height = 900 * scale
-    ctx.scale(scale, scale)
+  function size() {
+    const scale = Math.min(2, (canvas.clientWidth * devicePixelRatio) / W)
+    canvas.width = W * scale
+    canvas.height = H * scale
+    ctx.setTransform(scale, 0, 0, scale, -X * scale, 0)
     draw()
-  }).observe(canvas)
+  }
+  settled(canvas, size)
   sync()
+}
+
+// Run fn now, then again once each resize has settled.
+function settled(element, fn) {
+  let first = true,
+    timer
+  new ResizeObserver(() => {
+    if (first) {
+      first = false
+      return fn()
+    }
+    clearTimeout(timer)
+    timer = setTimeout(fn, 150)
+  }).observe(element)
 }
 
 // Position the start of the fade midway between the rear tire contact patches.
@@ -111,7 +136,8 @@ function daymarTerrain(race) {
   const ridge = document.createElement('div')
   ridge.className = 'ridge'
   const surface = document.createElement('div')
-  surface.style.cssText = 'position:absolute;inset:0'
+  // Hidden until its fade mask is ready.
+  surface.style.cssText = 'position:absolute;inset:0;opacity:0'
   surface.append(terrain.querySelector('.track'), ridge)
   terrain.append(surface)
   const groundDetail = document.createElement('canvas')
@@ -157,12 +183,20 @@ function daymarTerrain(race) {
       pen.fillStyle = gradient
       pen.fillRect(i, 0, 1, mask.height)
     }
-    surface.style.maskImage = 'url(' + mask.toDataURL() + ')'
-    surface.style.maskSize = '100% 100%'
+    const current = ++version
+    mask.toBlob((blob) => {
+      if (current !== version) return
+      if (maskUrl) URL.revokeObjectURL(maskUrl)
+      maskUrl = blob && URL.createObjectURL(blob)
+      surface.style.maskImage = 'url(' + (maskUrl || mask.toDataURL()) + ')'
+      surface.style.maskSize = '100% 100%'
+      surface.style.opacity = ''
+    })
   }
-  const resize = new ResizeObserver(render)
-  resize.observe(terrain)
-  resize.observe(car)
+  let maskUrl,
+    version = 0
+  settled(terrain, render)
+  settled(car, render)
 }
 
 // Draw ruts in the ground plane, along the axle-to-axle direction.
@@ -284,8 +318,32 @@ function drawSand(canvas, w, h, left, top, unit) {
     c.fillStyle = rand() > 0.46 ? '#40241744' : '#ffe6b94d'
     c.fillRect(x, y, r, r * 0.54)
   }
+  // Soften the detail once, here, rather than with a CSS filter the browser re-applies.
+  if ('filter' in c) {
+    const copy = document.createElement('canvas')
+    copy.width = canvas.width
+    copy.height = canvas.height
+    copy.getContext('2d').drawImage(canvas, 0, 0)
+    c.setTransform(1, 0, 0, 1, 0, 0)
+    c.clearRect(0, 0, canvas.width, canvas.height)
+    c.filter = 'blur(' + 0.45 * scale + 'px)'
+    c.drawImage(copy, 0, 0)
+    c.filter = 'none'
+    copy.width = 0
+  } else canvas.style.filter = 'blur(0.45px)'
 }
 
+// Prepare the race section after the page has loaded, or sooner if it comes within a screen.
 const raceSection = document.querySelector('#race')
-wheelDust(raceSection.querySelector('.drift'), raceSection)
-daymarTerrain(raceSection)
+function prepareRace() {
+  if (raceSection.classList.contains('ready')) return
+  near.disconnect()
+  raceSection.classList.add('ready')
+  wheelDust(raceSection.querySelector('.drift'), raceSection)
+  daymarTerrain(raceSection)
+}
+const near = new IntersectionObserver(([e]) => e.isIntersecting && prepareRace(), { rootMargin: '99% 0px' })
+near.observe(raceSection)
+const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200))
+if (document.readyState === 'complete') idle(prepareRace, { timeout: 2000 })
+else addEventListener('load', () => idle(prepareRace, { timeout: 2000 }), { once: true })

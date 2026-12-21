@@ -111,6 +111,22 @@ function sync() {
   })
   if (!paused) sections[index].classList.add('enter')
 }
+// Sections off screen pause their CSS animations (site.css).
+// The -1px margin keeps a section that only touches the screen edge from counting as on screen.
+const onscreen = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) e.target.classList.toggle('onscreen', e.isIntersecting)
+  },
+  { rootMargin: '-1px 0px' },
+)
+sections.forEach((section) => onscreen.observe(section))
+// Drop each preview once its image has loaded (the medic's would show through its glow).
+for (const img of document.querySelectorAll('img.standin')) {
+  const done = () => img.classList.remove('standin')
+  const ready = () => img.decode().then(done, done)
+  if (img.complete && img.naturalWidth) ready()
+  else img.addEventListener('load', ready, { once: true })
+}
 addEventListener('scroll', sync, { passive: true })
 addEventListener('resize', sync)
 sync()
