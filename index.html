@@ -15,9 +15,8 @@
     <a href="#main" class="skip">Skip to content</a>
     <header>
       <a class="marks" href="#start"
-        ><img src="assets/medrunner-logo-white.svg" alt="Medrunner" /><span>×</span
-        ><img src="assets/daymar-helmet.webp" alt="Daymar Rally"
-      /></a>
+        ><img class="logo" src="assets/medrunner-logo-white.svg" alt="Medrunner — home" /></a
+      ><svg class="defs" aria-hidden="true"><filter id="to-red" color-interpolation-filters="sRGB"><feFlood flood-color="#aa0000" /><feComposite in2="SourceAlpha" operator="in" /></filter></svg>
       <div class="date">
         <button class="date-trigger" type="button" aria-expanded="false" aria-controls="date-card">
           <span id="header-day">SAT 23 JAN 2027</span
@@ -46,6 +45,15 @@
     </header>
     <main id="main" tabindex="-1">
       <section id="start">
+        <div class="sash" aria-label="Medrunner, Daymar Rally and ATMO Esports" role="img">
+          <div class="track"></div>
+          <template
+            ><span class="set"
+              ><img src="assets/medrunner-logo-white.svg" width="439" height="117" alt="" /><s></s
+              ><img class="day" src="assets/daymar-helmet.webp" width="640" height="735" alt="" /><s></s
+              ><img class="atmo" src="assets/atmo-wordmark-white.webp" width="600" height="196" alt="" /><s></s></span
+          ></template>
+        </div>
         <h1 aria-label="DAYMAR RALLY 2957">
           <svg viewBox="0 0 1200 390">
             <g id="words">
@@ -336,5 +344,6 @@
     <script src="racing.js"></script>
     <script src="zones.js"></script>
     <script src="cities.js"></script>
+    <script src="sash.js"></script>
   </body>
 </html>

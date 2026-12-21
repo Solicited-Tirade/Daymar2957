@@ -11,6 +11,7 @@ City photographs and licenses are credited in [Photo credits](assets/cities/cred
 - `medrunner-medic.webp` — Medrunner medic render (`https://www.medrunner.space/`)
 - `medrunner-team.webp` — Medrunner crew photo (`https://www.medrunner.space/careers`)
 - `daymar-helmet.webp` — ATMO / Daymar Rally helmet emblem (`https://directus.atmo.gg/assets/43313fa6-c95d-445a-b6be-7065411f8f14`)
+- `atmo-wordmark-white.webp` — ATMO Esports wordmark, white (`https://atmo.gg/atmo-wordmark-white.png`, trimmed and converted to WebP)
 - `daymar-sunset.webp` — ATMO / Daymar Rally sunset photo (`https://directus.atmo.gg/assets/a7794133-069d-476a-97fc-98f3ad4bc854`)
 - `sc/sc-daymar.webp` — `File:Daymar_122019-Min.jpg` via Star Citizen Wiki (`https://media.starcitizen.tools/3/3b/Daymar_122019-Min.jpg`)
 - `sc/sc-cyclone.webp` — `File:Cyclone-RC.jpg` via Star Citizen Wiki (`https://media.starcitizen.tools/6/69/Cyclone-RC.jpg`)

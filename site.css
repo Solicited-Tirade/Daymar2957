@@ -125,14 +125,8 @@ header {
   padding: 12px 2vw;
   background: #0c0c10bf;
 }
-.marks img {
-  width: 118px;
-}
-.marks img:last-child {
-  width: 39px;
-}
-.marks span {
-  color: var(--red);
+.marks .logo {
+  width: 170px;
 }
 small,
 nav,
@@ -323,8 +317,8 @@ h2 {
   header {
     gap: 10px;
   }
-  .marks img {
-    width: 90px;
+  .marks .logo {
+    width: 140px;
   }
   nav,
   .links,
@@ -348,14 +342,8 @@ h2 {
   .marks {
     gap: 7px;
   }
-  .marks img {
-    width: 78px;
-  }
-  .marks img:last-child {
-    width: 27px;
-  }
-  .marks span {
-    font-size: 14px;
+  .marks .logo {
+    width: 112px;
   }
   .date {
     display: flex;
@@ -411,9 +399,6 @@ h2 {
   }
 }
 @media (max-width: 370px) {
-  .marks span {
-    display: none;
-  }
   .date {
     letter-spacing: -0.08em;
   }
@@ -690,11 +675,8 @@ h2 {
     gap: 6px;
     grid-template-columns: 1fr auto auto;
   }
-  .marks img {
-    width: 85px;
-  }
-  .marks img:last-child {
-    width: 26px;
+  .marks .logo {
+    width: 108px;
   }
   .date {
     display: block;
@@ -2013,4 +1995,108 @@ h1 canvas {
 }
 .closing .twitch-word::first-letter {
   letter-spacing: -0.005em;
+}
+
+/* Partner sash: Medrunner × Daymar Rally × ATMO Esports marquee (sash.js) */
+.sash {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 104px;
+  z-index: 3;
+  height: clamp(44px, 5vw, 70px);
+  overflow: hidden;
+  background: #0c0c10;
+  border-block: 3px solid var(--red);
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 30px #000a;
+  animation: sash-sweep 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sash .track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+.sash .set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3vw;
+  height: 100%;
+  padding-right: 3vw;
+}
+.sash img {
+  width: auto;
+  height: 60%;
+}
+.sash img.day {
+  height: 84%;
+}
+.sash img.atmo {
+  height: 42%;
+}
+.sash s {
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+.sash s:before {
+  content: '×';
+  color: var(--red);
+  font: 700 clamp(22px, 2.2vw, 34px) / 1 Mohave;
+}
+@keyframes sash-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (min-width: 951px) {
+  #start h1,
+  #start[data-paint] h1 {
+    top: 51%;
+  }
+}
+@media (max-width: 950px) {
+  .sash {
+    top: 166px;
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sash {
+    animation: none;
+  }
+}
+
+/* Header logo: turns red (#to-red filter in index.html) with one heartbeat on hover or focus */
+.marks .logo {
+  display: block;
+  height: auto;
+}
+.marks:is(:hover, :focus-visible) .logo {
+  filter: url(#to-red);
+  animation: logo-beat 0.5s;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+@keyframes logo-beat {
+  20% {
+    transform: scale(1.07);
+  }
+  40% {
+    transform: scale(0.98);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marks:is(:hover, :focus-visible) .logo {
+    animation: none;
+  }
 }
