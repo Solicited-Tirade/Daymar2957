@@ -37,7 +37,8 @@ function wheelDust(canvas, race) {
     haze = puff('#ffbd80', '#ffbc7900')
   function draw() {
     ctx.clearRect(X, 0, W, H)
-    // Only the three visible contact patches throw grains.
+    // The front right wheel is hidden, so only a little of its dust shows, between the rear wheels.
+    trail(485, 226, 3, 0.7)
     trail(441, 414, 0)
     trail(638, 278, 1)
     trail(150, 253, 2)
@@ -54,9 +55,10 @@ function wheelDust(canvas, race) {
     }
     ctx.restore()
   }
-  function trail(cx, cy, side) {
+  function trail(cx, cy, side, amount = 1) {
     ctx.save()
     ctx.translate(cx, cy)
+    ctx.scale(amount, amount)
     const descent = v.distance * 0.55 - v.lift * (side === 2 ? 0.16 : 0.52)
     // Haze and grains leave the same tire contact patch.
     for (let i = 0; i < 9; i++) {
@@ -64,17 +66,17 @@ function wheelDust(canvas, race) {
       const r = 23 + t * (v.spread + 10)
       const x = t * v.distance * 0.86,
         y = descent * t * 0.86
-      ctx.globalAlpha = v.mist * 0.0045 * Math.sin(Math.PI * t) ** 0.65 * (1.5 - t)
+      ctx.globalAlpha = amount * v.mist * 0.0045 * Math.sin(Math.PI * t) ** 0.65 * (1.5 - t)
       ctx.drawImage(haze, x - r, y - r, r * 2, r * 2)
     }
     ctx.fillStyle = '#ffd299'
-    for (let i = side; i < v.count; i += 3) {
-      const [offset, rate, a, b, c] = particles[i]
+    for (let i = side; i < v.count; i += 3 / amount ** 2) {
+      const [offset, rate, a, b, c] = particles[i | 0]
       const t = (offset + clock * (0.31 + 0.45 * rate)) % 1
       const x = t * v.distance * (0.58 + 0.64 * a) + (c - 0.5) * 16
       const y = descent * t - v.lift * 0.4 * t * (1 - t) + (b - 0.5) * (9 + t * v.spread * 1.8)
       ctx.globalAlpha = v.density * 0.01 * (0.25 + 0.75 * c) * Math.sin(Math.PI * t) ** 0.48
-      const r = v.size * (0.055 + 0.23 * rate * rate)
+      const r = (v.size / amount) * (0.055 + 0.23 * rate * rate)
       ctx.beginPath()
       ctx.arc(x, y, r, 0, Math.PI * 2)
       ctx.fill()

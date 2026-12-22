@@ -2174,7 +2174,7 @@ h3 {
     flex-direction: column;
   }
   #help .story {
-    margin-bottom: 48vw;
+    margin-bottom: calc(48vw - 16px);
   }
   @media (min-width: 501px) {
     #help {
@@ -2205,18 +2205,13 @@ h3 {
   /* Heading, then the car in the middle of the space, then the text */
   #race {
     --car: min(104vw, 100svh);
-    --head: 118px;
+    --head: calc(157px + 1.45vw); /* its letters start level with the Medical heading */
     --car-top: calc(var(--head) + 7vw);
     /* The ground is darkest from the top of the card down */
     --car-end: max(var(--car-top) + var(--car) * 0.66, 100% - 310px);
     --car-mid: calc(var(--car-end) - var(--car) * 0.31);
     flex-direction: column;
     padding-top: var(--car-top);
-  }
-  @media (min-width: 601px) {
-    #race {
-      --head: 138px;
-    }
   }
   #race .story {
     align-self: flex-start;
@@ -2225,6 +2220,7 @@ h3 {
   }
   #race h2 {
     top: var(--head);
+    left: 4.3vw;
     font-size: 17.4vw;
   }
   #race .car {
@@ -2901,9 +2897,6 @@ html {
   html {
     --tab: 22px;
   }
-  .intro {
-    bottom: calc(var(--tab) * 2.1 + 18px);
-  }
   #watch {
     padding-bottom: 176px;
   }
@@ -3000,23 +2993,20 @@ html:not([data-phase='live']) [role='timer']:after {
   30% { transform: translateY(4px); }
 }
 
-/* Narrow and tall windows: every card and scroll arrow sits as low as on the front page.
-   The heartbeat and lamps ride a little higher on their cards, to clear the arrows and the tab. */
+/* Narrow and tall windows: every card sits on one line, with room for the heartbeat and lamps
+   between the card's edge and the tab. */
 html {
-  --low: max(6svh, var(--tab) * 2.1 + 18px);
+  --low: max(6svh, var(--tab) * 2.1 + 34px);
 }
 @media (max-width: 950px), (max-aspect-ratio: 5/4) {
+  .intro {
+    bottom: var(--low);
+  }
   .foot.scroll-cue {
     bottom: max(3px, env(safe-area-inset-bottom));
   }
   .blurb {
     padding-bottom: 60px;
-  }
-  .pulse {
-    translate: 0 16%;
-  }
-  .lamps {
-    translate: 0 8%;
   }
 }
 @media (min-width: 951px) and (max-aspect-ratio: 5/4) {
