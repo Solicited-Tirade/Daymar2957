@@ -1,5 +1,6 @@
 const root = document.documentElement,
-  startTime = new Date('2027-01-23T16:00:00Z')
+  startTime = new Date('2027-01-23T16:00:00Z'),
+  liveHours = 8 // how long the page says "live" after the start
 const timer = document.querySelector('[role=timer]'),
   button = document.querySelector('header > button')
 
@@ -42,11 +43,8 @@ function updateRaceDate(timeZone) {
     ...clock,
     timeZoneName: 'shortOffset',
   })
-  document.querySelector('.local-clock').textContent = formatStart({
-    ...date,
-    ...clock,
-    timeZoneName: 'short',
-  })
+  const local = formatStart({ ...date, ...clock, timeZoneName: 'short' })
+  for (const el of document.querySelectorAll('.local-clock')) el.textContent = local
 }
 updateRaceDate(detectedZone)
 const dateBox = document.querySelector('.date'),
@@ -78,14 +76,34 @@ document.addEventListener('keydown', (e) => {
     revealDate(false)
   }
 })
+// data-phase on <html> is soon, live or over. site.css shows the matching .when-* text; sash.js swaps its banner.
+const digits = document.querySelectorAll('.clock b')
+function setPhase(phase) {
+  if (root.dataset.phase === phase) return
+  root.dataset.phase = phase
+  if (phase !== 'soon') {
+    timer.textContent = phase === 'live' ? 'Live now' : 'Finished'
+    timer.removeAttribute('aria-label')
+  }
+  root.dispatchEvent(new Event('phase'))
+}
 function tick() {
   clearTimeout(nextTick)
   if (paused) return
-  const t = Math.max(0, Math.ceil((startTime - Date.now()) / 1000))
-  timer.textContent = [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60]
-    .map((n) => String(n).padStart(2, '0'))
-    .join(' : ')
-  if (t > 0) nextTick = setTimeout(tick, 1000)
+  const now = Date.now(),
+    end = +startTime + liveHours * 3600000
+  if (now >= startTime) {
+    setPhase(now < end ? 'live' : 'over')
+    if (now < end) nextTick = setTimeout(tick, Math.min(end - now, 60000))
+    return
+  }
+  const t = Math.ceil((startTime - now) / 1000)
+  const parts = [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].map((n) =>
+    String(n).padStart(2, '0'),
+  )
+  timer.textContent = parts.join(' : ')
+  digits.forEach((el, i) => (el.textContent = parts[i]))
+  nextTick = setTimeout(tick, 1000)
 }
 let nextTick
 tick()
@@ -130,3 +148,38 @@ for (const img of document.querySelectorAll('img.standin')) {
 addEventListener('scroll', sync, { passive: true })
 addEventListener('resize', sync)
 sync()
+
+// The Twitch player loads only when someone presses play. Twitch needs at least 400 x 300 and a web address,
+// so smaller screens and local files follow the link to Twitch instead.
+const player = document.querySelector('.player'),
+  screenBox = player.querySelector('.screen')
+player.querySelector('.play').onclick = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return
+  if (!location.hostname || screenBox.clientWidth < 400 || screenBox.clientHeight < 300) return
+  e.preventDefault()
+  const frame = document.createElement('iframe')
+  frame.src =
+    'https://player.twitch.tv/?' +
+    new URLSearchParams({ channel: 'atmoesports', parent: location.hostname, autoplay: 'true', muted: 'false' })
+  frame.allow = 'autoplay; fullscreen'
+  frame.allowFullscreen = true
+  frame.title = 'ATMO Esports live on Twitch'
+  screenBox.replaceChildren(frame)
+  root.classList.add('playing')
+  frame.focus()
+}
+// Rescue's fire, smoke and lights load once the section is a screen away
+const rescue = document.querySelector('#rescue')
+new IntersectionObserver(
+  ([entry], observer) => {
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    for (const src of ['rescue-images.js', 'rescue-fx.js']) {
+      const script = document.createElement('script')
+      script.src = src
+      script.async = false // keep this order
+      document.body.append(script)
+    }
+  },
+  { rootMargin: '100%' },
+).observe(rescue)

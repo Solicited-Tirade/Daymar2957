@@ -4,8 +4,9 @@
   const band = document.querySelector('#start .sash')
   if (!band) return
   const track = band.querySelector('.track')
-  const tpl = band.querySelector('template')
   const root = document.documentElement
+  const pick = () => band.querySelector(root.dataset.phase === 'live' ? 'template.live' : 'template')
+  let tpl = pick()
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const SPEED = 49 // px/s
   // Steps 30 times a second on the same frames hero-fx.js draws, so the hero redraws once per step.
@@ -43,9 +44,19 @@
     else if (!stop && anim.playState !== 'running') { anim.play(); anim.ready.then(align) }
   }
 
+  const setSize = new ResizeObserver(measure)
   measure()
   new ResizeObserver(measure).observe(band)
-  new ResizeObserver(measure).observe(track.firstElementChild)
+  setSize.observe(track.firstElementChild)
+  // The rally went live, or ended, while the page was open: swap the banner.
+  root.addEventListener('phase', () => {
+    if (pick() === tpl) return
+    tpl = pick()
+    setSize.disconnect()
+    track.replaceChildren()
+    measure()
+    setSize.observe(track.firstElementChild)
+  })
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync() }).observe(band)
   new MutationObserver(sync).observe(root, { attributeFilter: ['class'] })
   still.addEventListener('change', sync)

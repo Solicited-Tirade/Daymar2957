@@ -188,11 +188,10 @@ section {
   background-image: url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASogABIAPu1mqk2ppaQiMAgBMB2JZwAAYdVURNueKRKi1T4Z7T/mWy0nAAD+8X5swasXyl3ZB3IwuY/NztuIuU3Q9dP7KS82+WRiZ+9vC16erjsITqTLXll6p7+AIrpr7eDapF7hA3HUywa7i7IKOF10nBqVWQBsO3i6bpQgFOCClf+5P1amn5SI+bWhlys/nWAAAA==);
 }
 #watch .scene.standin {
-  background-image: url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASogAAkAPu1krU2ppaSiMAgBMB2JQBOgA9Ea5Rg9Lunv1MAA/sXhQ6DHyHx/0ixDE1MG8G+ZwIUCn/L7RuYEj2hi6IR9xl5OGEHnMhk9ugbiOELOdud23ppvIy6AYwTm7EbIjmMb1HOUbEtYAAA=);
+  background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASogAAkALrV2u12jqampiYC0S2AE6AHok1M13qYvppvggAD33EYurbL/nKlPkgPyJ9D/RsJq4Y//wTWkeLDlN+1Ush3+ue1o/iTk2uJ4EDa+jVVODpjRyXSaA6Iyh8JPLcAAAA==);
 }
 #start:before,
-.scene,
-.wash {
+.scene {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -381,9 +380,6 @@ h2 {
   h2 {
     margin: 16px 0;
   }
-  .wash {
-    background: linear-gradient(#0c0c10da, transparent 85%, #0c0c10);
-  }
   #times {
     flex-direction: column;
     justify-content: center;
@@ -552,8 +548,7 @@ header .badge {
 h2 {
   text-transform: uppercase;
 }
-#help:before,
-#watch:before {
+#help:before {
   content: '';
   position: absolute;
   inset: 0;
@@ -621,14 +616,8 @@ h2 {
 #times .badge {
   font-size: 26px;
 }
-#watch:before {
-  background: linear-gradient(90deg, #0c0c10ca, transparent 80%), linear-gradient(transparent 45%, #0c0c10);
-}
 #watch .foot {
   justify-content: space-between;
-}
-.closing h2 {
-  font-size: 8.6vw;
 }
 @media (max-width: 950px) {
   header .badge {
@@ -656,9 +645,6 @@ h2 {
   }
   .intro span {
     font-size: 3.5vw;
-  }
-  .closing h2 {
-    font-size: min(15vw, 94px);
   }
   #times .badge {
     font-size: 18px;
@@ -715,20 +701,6 @@ h2 {
   }
   #start:after {
     background: linear-gradient(transparent 62%, #0c0c10 90%);
-  }
-  #watch .scene {
-    object-position: 65% center;
-    background-position: 65% center;
-  }
-  #watch {
-    align-items: flex-start;
-    padding-top: 26svh;
-  }
-  #watch .foot {
-    gap: 6px;
-  }
-  #watch .links {
-    gap: 9px;
   }
 }
 .intro a:last-child span {
@@ -1975,14 +1947,6 @@ h1 canvas {
   }
 }
 
-.closing .twitch-word {
-  display: inline-block;
-  letter-spacing: -0.025em;
-}
-.closing .twitch-word::first-letter {
-  letter-spacing: -0.005em;
-}
-
 /* Partner sash: Medrunner × Daymar Rally × ATMO Esports marquee (sash.js) */
 .sash {
   position: absolute;
@@ -2397,5 +2361,531 @@ h3 {
     right: 50%;
     width: var(--car);
     transform: translateX(50%);
+  }
+}
+
+/* Slanted button */
+.act {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 24px 11px;
+  background: #0c0c10;
+  font: 600 24px/1 Mohave;
+  letter-spacing: 0.03em;
+  transform: skewX(-7deg);
+}
+.act:hover {
+  background: white;
+  color: #0c0c10;
+}
+@media (min-width: 1301px) and (max-width: 1500px) {
+  nav {
+    gap: 14px;
+    font-size: 18px;
+  }
+  nav [aria-current] {
+    font-size: 26px;
+  }
+}
+@media (min-width: 1181px) and (max-width: 1270px) {
+  nav {
+    gap: 11px;
+    font-size: 15px;
+  }
+  nav [aria-current] {
+    font-size: 20px;
+  }
+}
+[role='timer'] {
+  white-space: nowrap;
+}
+
+/* What shows before, during and after the rally: data-phase on <html>, set in site.js */
+html:not([data-phase='soon']) .when-soon,
+html:not([data-phase='live']) .when-live,
+html:not([data-phase='over']) .when-over,
+html[data-phase='soon'] .unless-soon,
+html[data-phase='live'] .unless-live {
+  display: none;
+}
+html {
+  --twitch: #9146ff;
+  --twitch-light: #c9adff;
+}
+html:not([data-phase='soon']) [role='timer'] {
+  text-transform: uppercase;
+}
+html[data-phase='live'] [role='timer'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 12px 3px;
+  background: var(--twitch);
+  color: white;
+}
+html[data-phase='live'] [role='timer']:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: white;
+}
+nav a[aria-current][href='#watch'] {
+  box-shadow: 0 3px var(--twitch);
+}
+nav a[aria-current][href='#watch']:before,
+html[data-phase='live'] nav a[href='#watch']:before {
+  background: var(--twitch);
+}
+html[data-phase='live'] nav a[href='#watch'] {
+  color: white;
+}
+
+/* Live: Twitch banner and button on the front page */
+html[data-phase='live'] .sash {
+  background: var(--twitch);
+  border-color: #d3bbff;
+}
+.sash b {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3em;
+  padding-top: 0.1em;
+  font: 700 clamp(22px, 2.1vw, 40px) / 1 Mohave;
+  text-transform: uppercase;
+}
+.sash b.at {
+  color: #1b0b3a;
+}
+.sash b svg {
+  width: 0.85em;
+  margin-top: -0.12em;
+  fill: white;
+}
+.now {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 7%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+/* Watch: the dusk photo with the Twitch logo on its sun. The photo is as tall as the section, so the sun is
+   always 163.2% of the height from its left edge; --sun is where that lands. */
+#watch {
+  background: #0c0a16;
+  --sun: 41.6cqw;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  container-type: size;
+}
+.sky .scene {
+  z-index: auto;
+  object-position: calc(var(--sun) - 163.2cqh) center;
+}
+.sky svg {
+  position: absolute;
+  z-index: 1;
+  left: var(--sun);
+  top: max(23cqh, 190px);
+  width: min(12cqw, 21cqh);
+  translate: -50% -50%;
+  fill: white;
+  filter: drop-shadow(0 0 30px #b58aff);
+}
+.sky:before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #0c0a16b0, transparent 70%), linear-gradient(transparent 52%, #0c0a16);
+}
+.on-twitch,
+.flag {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font: 600 clamp(19px, 1.65vw, 34px) / 1 Mohave;
+  letter-spacing: 0.06em;
+  color: white;
+}
+.on-twitch svg {
+  width: 1.1em;
+  margin-top: -0.12em;
+  fill: var(--twitch-light);
+}
+.closing h2 {
+  font-size: min(7.2vw, 13.4vh);
+  margin: 20px 0 26px;
+}
+.closing em {
+  font-style: normal;
+  color: var(--twitch-light);
+}
+.player {
+  position: absolute;
+  right: calc(var(--edge) + 1vw);
+  bottom: max(12.5%, 125px);
+  width: min(45vw, 96vh);
+}
+.player:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -16px -20px;
+  background: var(--twitch);
+  transform: skewX(-4deg);
+  box-shadow: 0 0 90px #9146ffaa;
+}
+.flag {
+  position: absolute;
+  bottom: calc(100% + 15px);
+  left: 6px;
+  padding: 0.38em 0.7em 0.3em;
+  background: var(--twitch);
+  transform: skewX(-4deg);
+}
+.flag svg {
+  width: 1em;
+  margin-top: -0.12em;
+  fill: white;
+}
+.screen {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #0c0a16;
+  container-type: inline-size;
+}
+.screen > img,
+.screen iframe,
+.play,
+.until {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.screen > img {
+  object-fit: cover;
+}
+.until {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0c0a16a8;
+  text-align: center;
+}
+.clock {
+  display: flex;
+  gap: 4.5cqw;
+}
+.clock span {
+  width: 15cqw;
+  font: 600 clamp(14px, 2.7cqw, 26px) / 1.2 Mohave;
+  letter-spacing: 0.03em;
+}
+.clock b {
+  display: block;
+  font: 700 13.5cqw/0.95 Mohave;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.until .local-clock {
+  margin-top: 3cqw;
+  font: 600 clamp(16px, 3.3cqw, 32px) / 1.2 Mohave;
+  letter-spacing: 0.03em;
+}
+.until .act {
+  margin-top: 2.6cqw;
+  font-size: clamp(18px, 3.4cqw, 26px);
+  background: var(--twitch);
+}
+.until .act:hover {
+  background: white;
+}
+.play:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max(72px, 15cqw);
+  aspect-ratio: 1;
+  background: var(--twitch);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.play:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max(30px, 6.4cqw);
+  aspect-ratio: 0.9;
+  background: white;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  translate: 0.6cqw 0;
+}
+.play:hover:before {
+  background: #a970ff;
+}
+/* After the rally the screen goes, unless someone is still watching on it. */
+html[data-phase='over']:not(.playing) .player {
+  display: none;
+}
+/* No film grain over the stream */
+.playing body:after {
+  display: none;
+}
+@media (max-width: 950px) {
+  #watch {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 92px;
+    padding-bottom: 130px;
+    --sun: 76cqw;
+  }
+  .sky svg {
+    top: 20cqh;
+    width: min(26cqw, 150px);
+  }
+  .sky:before {
+    background:
+      linear-gradient(100deg, #0c0a16b8, #0c0a1666 60%, transparent), linear-gradient(transparent 52%, #0c0a16);
+  }
+  .closing h2 {
+    font-size: min(15vw, 94px);
+  }
+  .player {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 24px);
+    margin: 0 auto;
+  }
+  .player:before {
+    inset: -12px;
+  }
+  .flag {
+    bottom: calc(100% + 11px);
+  }
+  .now {
+    bottom: 19%;
+  }
+}
+
+/* Rescue */
+#rescue {
+  background: #0b0a10;
+}
+/* The photo keeps its shape and covers the section from its top left corner, 12% larger than needed, so the big ship clears the word. */
+.scene-box {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  container-type: size;
+  --pw: max(112cqw, 199.1cqh);
+}
+.scene-box picture {
+  display: contents;
+}
+.scene-box img,
+.scene-box > canvas,
+.shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pw);
+  height: auto;
+  aspect-ratio: 1500/844;
+  max-width: none;
+}
+.scene-box > canvas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.scene-box > canvas.on {
+  opacity: 1;
+}
+.shade {
+  background: linear-gradient(#0b0a10a8, #0b0a1055 40%, transparent 52%);
+}
+.scene-box:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 62%, #0b0a10f2 94%);
+}
+#rescue h2 {
+  position: absolute;
+  left: 4vw;
+  top: max(10.6vh, 102px);
+  margin: 0;
+  white-space: nowrap;
+  transform: skew(-7deg);
+  text-shadow: 0 10px 50px #0008;
+}
+#rescue h2 span {
+  display: block;
+  font-size: min(6vw, 10.8vh);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  margin-left: 0.62em;
+  translate: 0 2.6vh;
+}
+#rescue h2 em {
+  display: block;
+  font-style: normal;
+  color: #d01010;
+  font-size: min(19.5vw, 35.1vh);
+  line-height: 0.8;
+  margin-top: calc(0.03em + 3.5vh);
+}
+.strip {
+  position: absolute;
+  left: calc(var(--edge) + 20px);
+  bottom: max(9.5%, 104px);
+  width: 62vw;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3.2vw;
+  align-items: center;
+  padding: 36px 44px 24px 40px;
+  isolation: isolate;
+}
+.strip:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #09090f;
+  transform: skewX(-7deg);
+  box-shadow: 0 14px 34px #0009;
+}
+.strip .tag {
+  position: absolute;
+  top: -0.85em;
+  left: 26px;
+  background: var(--red);
+  padding: 0.23em 0.52em;
+  font-size: clamp(18px, 1.55vw, 30px);
+  transform: skew(-7deg);
+}
+/* The badge from the Medrunner logo, upright */
+.strip .tag:before {
+  width: 0.88em;
+  height: 1.31em;
+  margin: -0.3em 0.42em -0.3em 0;
+  vertical-align: middle;
+  background: url('assets/medrunner-logo-white.svg') 0 0 / auto 100% no-repeat;
+  clip-path: none;
+  transform: translateY(0.01em) skew(7deg);
+}
+.strip p {
+  font: 500 clamp(15px, 1.15vw, 22px)/1.5 system-ui;
+}
+.strip .act {
+  background: var(--red);
+  margin-top: 12px;
+}
+/* Medrunner badge */
+nav a[href='#rescue']:before {
+  width: 17px;
+  height: 24px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78.5 113.4'%3E%3Cpath fill-rule='evenodd' d='M78.5 39.4C78.5 17.6 60.9 0 39.2 0C17.6 0 0 17.6 0 39.4L8.3 102.3C8.5 104.1 9.8 105.6 11.6 106.1L37 113C38.5 113.4 40 113.4 41.5 113L66.9 106.1C68.6 105.6 69.9 104.1 70.2 102.3L78.5 39.4H78.5ZM17.2 89.9V72.8H20.8L25 84.6L29.1 72.8H32.8V89.9H29V82.6L26.3 89.9H23.7L20.9 82.6V89.9H17.2ZM46.6 75.9V72.8V72.8H37.2V89.8H46.6V86.8H41.3V82.4H45.8V79.3H41.3V75.9H46.6ZM50.1 89.9V72.8H55.7C57.4 72.8 58.8 73.2 59.8 74C60.8 74.8 61.3 75.8 61.3 77V85.7C61.3 86.9 60.8 87.9 59.8 88.7C58.8 89.5 57.4 89.9 55.7 89.9H50.1ZM54.2 86.8H55.7C56.2 86.8 56.6 86.7 56.8 86.5C57.1 86.3 57.2 86 57.2 85.7V77C57.2 76.7 57.1 76.4 56.8 76.2C56.6 76 56.2 75.9 55.7 75.9H54.2V86.8V86.8ZM17.2 90.9V100.3H19.3V97H20.1C20.3 97 20.5 97.1 20.6 97.2C20.8 97.3 20.8 97.5 20.8 97.7V100.3H22.9V97.7C22.9 97.3 22.8 97 22.6 96.7C22.5 96.6 22.3 96.5 22.2 96.4C22.3 96.3 22.5 96.1 22.6 95.9C22.8 95.6 22.9 95.2 22.9 94.7V93.2C22.9 92.5 22.7 91.9 22.2 91.5C21.6 91.1 20.9 90.9 20.1 90.9H17.2ZM20.1 95.3H19.3V95.3V92.6H20.1C20.3 92.6 20.5 92.6 20.6 92.7C20.8 92.8 20.8 93 20.8 93.2V94.7C20.8 94.9 20.8 95.1 20.6 95.2C20.5 95.3 20.3 95.3 20.1 95.3ZM30.7 90.9V98.2C30.7 98.9 30.5 99.5 30 99.9C29.4 100.3 28.7 100.5 27.9 100.5C27 100.5 26.3 100.3 25.7 99.9C25.2 99.5 25 98.9 25 98.2V90.9H27.1V98.2C27.1 98.4 27.1 98.5 27.3 98.7C27.4 98.8 27.6 98.8 27.9 98.8C28.1 98.8 28.3 98.8 28.4 98.7C28.6 98.5 28.6 98.4 28.6 98.2V90.9H30.7ZM32.9 90.9V100.3H34.9V95.5L37 100.3H38.6V90.8H36.6V95.7L34.5 90.9H32.9ZM40.9 100.3V90.9H42.4L44.5 95.7V90.8H46.5V100.3H44.9L42.8 95.5V100.3H40.9ZM53.6 92.6V90.9H48.8V100.3H53.6V98.6H50.9V96.2H53.2V94.5H50.9V92.6H53.6ZM55.4 100.3V90.9H58.3C59.2 90.9 59.9 91.1 60.4 91.5C60.9 91.9 61.2 92.5 61.2 93.2V94.7C61.2 95.2 61.1 95.6 60.9 95.9C60.8 96.1 60.6 96.3 60.4 96.4C60.6 96.5 60.7 96.6 60.8 96.7C61.1 97 61.2 97.3 61.2 97.7V100.3H59.1V97.7C59.1 97.5 59 97.3 58.9 97.2C58.8 97.1 58.6 97 58.3 97H57.5V100.3H55.4ZM57.5 95.3H58.3C58.6 95.3 58.8 95.3 58.9 95.2C59 95.1 59.1 94.9 59.1 94.7V93.2C59.1 93 59 92.8 58.9 92.7C58.8 92.6 58.6 92.6 58.3 92.6H57.5V95.3V95.3ZM50.9 39.9L64.5 47.8C65.2 48.2 65.4 49 65 49.7L60.6 57.4C60.2 58.1 59.3 58.3 58.7 57.9L45.1 50V65.8C45.1 66.6 44.4 67.2 43.7 67.2H34.8C34 67.2 33.4 66.6 33.4 65.8V50L19.8 57.9C19.1 58.3 18.3 58.1 17.9 57.4L13.4 49.7C13.1 49 13.3 48.2 13.9 47.8L27.6 39.9L13.9 32C13.3 31.6 13.1 30.7 13.4 30.1L17.9 22.3C18.3 21.7 19.1 21.5 19.8 21.8L33.4 29.7V13.9C33.4 13.2 34 12.6 34.8 12.6H43.7C44.4 12.6 45.1 13.2 45.1 13.9V29.7L58.7 21.8C59.3 21.5 60.2 21.7 60.6 22.3L65 30.1C65.4 30.7 65.2 31.6 64.5 32L50.9 39.9Z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+nav a[aria-current][href='#rescue']:before {
+  width: 23px;
+  height: 33px;
+}
+@media (max-width: 600px) {
+  nav a[href='#start'] {
+    display: none;
+  }
+  nav a[aria-current][href='#rescue']:before {
+    width: 16px;
+    height: 23px;
+  }
+} /* six links don't fit; the logo goes to the start */
+@media (min-width: 951px) and (max-width: 1270px) {
+  header > button {
+    flex: none;
+  }
+  header .badge {
+    font-size: 15px;
+    padding: 10px 10px;
+  }
+}
+/* Phones and tablets: the wreck, medics and second ship on top, the card below. No smoke, dust or engine flames here. */
+@media (max-width: 950px) {
+  #rescue {
+    --wide: min(240vw, 1500px);
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding-top: calc(var(--wide) * 0.5);
+    padding-bottom: calc(var(--edge) + 12px);
+  }
+  .scene-box {
+    bottom: auto;
+    height: calc(var(--wide) * 0.5626);
+    --pw: var(--wide);
+  }
+  .rescue-smoke {
+    display: none;
+  }
+  .scene-box:after {
+    background: linear-gradient(transparent 70%, #0b0a10 97%);
+  }
+  #rescue h2 {
+    left: 4vw;
+    top: max(116px, calc(var(--wide) * 0.13));
+  }
+  #rescue h2 span {
+    font-size: min(10vw, 70px);
+    translate: 0 0.12em;
+  }
+  #rescue h2 em {
+    font-size: min(29.5vw, 210px);
+    margin-top: 0.09em;
+  }
+  .strip {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0 var(--edge);
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 38px 24px 24px;
+  }
+  .strip:before {
+    transform: none;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  #rescue .foot {
+    position: static;
+    margin: 26px var(--edge) 0;
+  }
+}
+@media (max-width: 500px) {
+  .scene-box {
+    top: 8vw;
+  }
+  #rescue {
+    padding-top: calc(var(--wide) * 0.5 + 8vw);
+  }
+  .scene-box:after {
+    background: linear-gradient(#0b0a10, transparent 9%, transparent 70%, #0b0a10 97%);
   }
 }
