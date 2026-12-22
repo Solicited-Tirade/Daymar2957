@@ -618,16 +618,16 @@ h2 {
   flex-wrap: wrap;
   gap: 10px;
 }
-.race-actions .calendar-button {
-  background: var(--red);
-  border-color: var(--red);
+.calendar-button {
+  background: var(--calendar-color, var(--red));
+  border-color: var(--calendar-color, var(--red));
 }
-.race-actions .calendar-button svg {
+.calendar-button svg {
   fill: none;
 }
-.race-actions .calendar-button:is(:hover, :focus-visible) {
+.calendar-button:is(:hover, :focus-visible) {
   background: white;
-  color: var(--red);
+  color: var(--calendar-color, var(--red));
   border-color: white;
   filter: none;
 }
@@ -2008,6 +2008,58 @@ h3 {
   text-transform: uppercase;
   text-wrap: balance;
 }
+/* Medical heading: two slot machine windows. The second rolls up one line every 2.8 seconds (2 still, 0.8 rolling),
+   then site.js moves the line that left to the end. The text shrinks to fit the longest line in narrow cards. */
+.slots {
+  container-type: inline-size;
+}
+.slots > span {
+  --row: 1.18em;
+  position: relative;
+  display: block;
+  height: var(--row);
+  font-size: min(1em, 6.6cqw);
+  line-height: calc(var(--row) + 0.06em);
+  padding-left: 0.32em;
+  overflow: hidden;
+  white-space: nowrap;
+  border-left: 5px solid var(--red);
+}
+.slots > span + span {
+  margin-top: 0.18em;
+}
+.slots > span:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#09090f, transparent 14% 88%, #09090f);
+}
+#help .slots em {
+  font-style: normal;
+  color: #e8292a;
+}
+.reel,
+.reel i {
+  display: block;
+  font-style: normal;
+}
+.reel i {
+  height: var(--row);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reel {
+    animation: reel 2.8s cubic-bezier(0.3, 1.25, 0.5, 1) infinite;
+  }
+}
+@keyframes reel {
+  0%,
+  71.4% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(calc(var(--row) * -1));
+  }
+}
 .blurb p {
   font: 500 clamp(15px, 1.2vw, 23px) / 1.5 system-ui;
   text-shadow: 0 1px 5px black;
@@ -2112,6 +2164,7 @@ h3 {
 }
 .lamps i {
   width: clamp(38px, 2.9vw, 64px);
+  scale: 1.4; /* bigger lamps, same centers and row */
 }
 @media (max-width: 950px) {
   #help {
@@ -2409,13 +2462,11 @@ html[data-phase='live'] .sash {
   font: 600 clamp(16px, 3.3cqw, 32px) / 1.2 Mohave;
   letter-spacing: 0.03em;
 }
-.until .act {
+.until .calendar-button {
+  --calendar-color: var(--twitch);
   margin-top: 2.6cqw;
   font-size: clamp(18px, 3.4cqw, 26px);
-  background: var(--twitch);
-}
-.until .act:hover {
-  background: white;
+  padding: clamp(8px, 2cqw, 16px) clamp(16px, 4cqw, 32px);
 }
 .play:before {
   content: '';
@@ -2598,9 +2649,51 @@ html[data-phase='over']:not(.playing) .player {
 .strip p {
   font: 500 clamp(15px, 1.15vw, 22px)/1.5 system-ui;
 }
+/* The button sets its own height in the card instead of centering on the heading */
+@media (min-width: 951px) {
+  .strip > div:last-child {
+    align-self: start;
+    margin-top: -12px;
+  }
+}
+.strip .act + p {
+  margin-top: 8px;
+}
 .strip .act {
   background: var(--red);
-  margin-top: 12px;
+  color: white;
+  margin-top: 0;
+  max-width: 100%;
+  font-size: clamp(17px, 1.15vw, 22px);
+  line-height: 1.12;
+  padding: 14px 16px;
+  transform: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.strip .act strong {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  margin-bottom: 4px;
+  font-size: clamp(24px, 1.6vw, 30px);
+}
+.siren {
+  width: 1em;
+  height: 1em;
+  translate: 0 -0.13em; /* level with the capitals */
+  transform-origin: 50% 85%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .siren { animation: siren-rock 1.6s ease-in-out infinite; }
+}
+@keyframes siren-rock {
+  0%, 60%, 100% { transform: rotate(0); }
+  15%, 45% { transform: rotate(-10deg); }
+  30% { transform: rotate(10deg); }
+}
+.strip .act:is(:hover, :focus-visible) {
+  background: white;
+  color: var(--red);
 }
 /* Medrunner badge */
 nav a[href='#rescue']:before {

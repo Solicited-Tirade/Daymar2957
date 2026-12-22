@@ -183,3 +183,20 @@ new IntersectionObserver(
   },
   { rootMargin: '100%' },
 ).observe(rescue)
+// Medical heading: every line shows once, in random order, before any comes back
+const reel = document.querySelector('.reel')
+const lines = reel.children
+const random = (n) => Math.floor(Math.random() * n)
+// Shuffles all but the line in view. The next one up comes from the older half, so it isn't one just seen
+const shuffle = () => {
+  const rest = lines.length - 1
+  for (let i = rest; i > 0; i--) reel.append(lines[1 + random(i === rest ? Math.ceil(i / 2) : i)])
+}
+let rolls = 0
+shuffle()
+reel.addEventListener('animationiteration', () => {
+  const step = ++rolls % lines.length
+  // The last line of a round joins the next round anywhere but first
+  reel.insertBefore(lines[0], step ? null : (lines[2 + random(lines.length - 1)] ?? null))
+  if (step === lines.length - 1) shuffle()
+})

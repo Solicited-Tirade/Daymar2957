@@ -151,11 +151,24 @@
           alt="Medrunner medics standing together in a hangar"
         />
         <div class="story">
-          <h2>Ready to<br /><em>respond.</em></h2>
+          <h2>Ready to<br /><em>respond</em></h2>
         </div>
         <div class="blurb">
           <small class="tag">Official medical team</small>
-          <h3>First rally on duty. Tens of thousands of rescues.</h3>
+          <!-- The second row starts on the first line, then rolls through the rest in random order. Add or remove lines freely; screen readers get the first one. -->
+          <h3 class="slots">
+            <span>First rally <em>on duty</em></span>
+            <span><b class="reel">
+              <i>Thousands of <em>rescues completed</em></i>
+              <i aria-hidden="true">Crates of <em>medpens used</em></i>
+              <i aria-hidden="true">Countless <em>respawns avoided</em></i>
+              <i aria-hidden="true">Tons of <em>“situations” documented</em></i>
+              <i aria-hidden="true">Stacks of <em>interesting reports filed</em></i>
+              <i aria-hidden="true">Too many <em>elevator incidents logged</em></i>
+              <i aria-hidden="true">Years of <em>operation</em></i>
+              <i aria-hidden="true">Not our first <em>rodeo</em></i>
+            </b></span>
+          </h3>
           <p>
             This is our first time as an official medical team for the Daymar Rally, but the work is nothing new. Medrunner
             has already answered tens of thousands of calls for rescue.
@@ -230,7 +243,7 @@
           <h2>Proud to <em>race</em></h2>
           <div class="blurb">
             <small class="check">Racing entry</small>
-            <h3>We’ve raced here before.</h3>
+            <h3>We’ve raced here before</h3>
             <p>
               Medrunner is a long-standing entrant in the Daymar Rally, and this year we line up again. For the first time,
               our own medics are on duty behind us.
@@ -260,8 +273,12 @@
           <picture><source media="(max-width:950px)" srcset="assets/rescue/field-cut-s.webp" /><img loading="lazy" class="cut" src="assets/rescue/field-cut.webp" alt="Medrunner medics carrying the injured to a waiting ship" /></picture>
           <canvas class="rescue-fx" aria-hidden="true"></canvas>
         </div>
-        <div class="strip"><div><small class="tag">Medical response</small><h3>On or off the track,<br>every rescue is free.</h3></div>
-          <div><a class="act" href="https://portal.medrunner.space">NEED A RESCUE? CLICK HERE TO SUBMIT AN EMERGENCY REQUEST!</a><p><small>Our medics answer calls across the ’verse, year-round.</small></p></div></div>
+        <div class="strip"><div><small class="tag">Medical response</small><h3>On or off the track,<br>every rescue is free</h3></div>
+          <div><a class="act" href="https://portal.medrunner.space">
+            <strong>NEED A RESCUE? <svg class="siren" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 17v-4a6 6 0 0 1 12 0v4M4 17h16v4H4zM12 2v2M3 5l2 2m16-2-2 2M9 13a3 3 0 0 1 2-3" />
+            </svg></strong>
+            CLICK HERE TO SUBMIT AN EMERGENCY REQUEST!</a><p><small>Our medics answer calls across the ’verse, year-round.</small></p></div></div>
         <div class="foot scroll-cue">
           <a href="#times" aria-label="Scroll to Race day">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
           <a href="#times" aria-label="Scroll to Race day">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
@@ -364,9 +381,9 @@
             ><span class="when-over">Daymar Rally 2957</span></small
           >
           <h2>
-            <span class="when-soon">Watch<br />the rally<br />on <em>Twitch.</em></span
-            ><span class="when-live">The rally<br />is <em>live.</em></span
-            ><span class="when-over">Thanks for<br /><em>watching.</em></span>
+            <span class="when-soon">Watch<br />the rally<br />on <em>Twitch</em></span
+            ><span class="when-live">The rally<br />is <em>live</em></span
+            ><span class="when-over">Thanks for<br /><em>watching</em></span>
           </h2>
           <a class="badge" href="https://www.twitch.tv/atmoesports"
             ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" /></svg><span class="unless-live">/ATMOESPORTS</span><span class="when-live">Open Twitch</span></a
@@ -383,7 +400,13 @@
                 <span><b>00</b> seconds</span>
               </p>
               <p class="local-clock"></p>
-              <a class="act" href="daymar-rally-2957.ics" download>Add to calendar</a>
+              <a class="badge calendar-button" href="daymar-rally-2957.ics" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M7 3v4m10-4v4M3 10h18m-13 5h3" />
+                </svg>
+                Add to calendar
+              </a>
             </div>
             <a class="play when-live" href="https://www.twitch.tv/atmoesports" aria-label="Play the live stream"></a>
           </div>
