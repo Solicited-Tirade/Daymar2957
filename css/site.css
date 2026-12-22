@@ -1516,7 +1516,7 @@ h1 canvas {
   }
   #help .scene {
     top: 230px;
-    height: calc(80px + 92vw);
+    height: var(--photo);
     mask-image: linear-gradient(transparent, #000 26%, #000 80%, transparent);
     object-position: 58% center;
     background-position: 58% center;
@@ -1526,7 +1526,7 @@ h1 canvas {
   }
   #help:after {
     inset: 230px 0 auto;
-    height: calc(80px + 92vw);
+    height: var(--photo);
     mask-image: linear-gradient(transparent, black 26%, black 80%, transparent);
   }
 }
@@ -1937,7 +1937,7 @@ nav a[aria-current][href='#race']:before {
 nav a[aria-current][href='#times']:before {
   background: conic-gradient(#33333a 0 25%, var(--red) 0);
 }
-@media (max-width: 1300px) {
+@media (max-width: 1364px) {
   nav {
     gap: 14px;
     font-size: 17px;
@@ -1968,7 +1968,7 @@ nav a[aria-current][href='#times']:before {
     font-size: 20px;
   }
 }
-@media (min-width: 951px) and (max-width: 1020px) {
+@media (min-width: 951px) and (max-width: 1090px) {
   nav a:not([aria-current]):before {
     display: none;
   }
@@ -2034,7 +2034,8 @@ h3 {
   inset: 0;
   background: linear-gradient(#09090f, transparent 14% 88%, #09090f);
 }
-#help .slots em {
+/* Red endings of the card headings */
+:is(#help, #race, #rescue) h3 em {
   font-style: normal;
   color: #e8292a;
 }
@@ -2167,8 +2168,18 @@ h3 {
   scale: 1.4; /* bigger lamps, same centers and row */
 }
 @media (max-width: 950px) {
+  /* Cards sit as low as the two on the front page (--low, end of this file). Spare height goes to the picture. */
   #help {
+    --photo: calc(80px + 92vw);
     flex-direction: column;
+  }
+  #help .story {
+    margin-bottom: 48vw;
+  }
+  @media (min-width: 501px) {
+    #help {
+      --photo: max(80px + 92vw, 100svh - 282px);
+    }
   }
   .blurb {
     padding: 34px 17px 42px 39px;
@@ -2182,23 +2193,25 @@ h3 {
     right: auto;
     bottom: auto;
     width: auto;
-    margin: 48vw 17px 26px -1px;
+    margin: auto 17px 0 -1px;
   }
   #race .blurb {
-    margin: 14px 17px 26px -1px;
+    margin: 14px 17px 0 -1px;
   }
   .blurb:before,
   .blurb:after {
     transform: skewX(-3deg);
   }
-  /* Heading, then the car driving out of it, then the text */
+  /* Heading, then the car in the middle of the space, then the text */
   #race {
     --car: min(104vw, 100svh);
     --head: 118px;
     --car-top: calc(var(--head) + 7vw);
-    --car-mid: calc(var(--car-top) + var(--car) * 0.35);
-    --car-end: calc(var(--car-top) + var(--car) * 0.66);
-    padding-top: calc(var(--car-top) + var(--car) * 0.59);
+    /* The ground is darkest from the top of the card down */
+    --car-end: max(var(--car-top) + var(--car) * 0.66, 100% - 310px);
+    --car-mid: calc(var(--car-end) - var(--car) * 0.31);
+    flex-direction: column;
+    padding-top: var(--car-top);
   }
   @media (min-width: 601px) {
     #race {
@@ -2215,10 +2228,14 @@ h3 {
     font-size: 17.4vw;
   }
   #race .car {
-    top: var(--car-top);
-    right: 50%;
+    position: relative;
+    inset: auto;
+    flex: none;
+    align-self: center;
     width: var(--car);
-    transform: translateX(50%);
+    margin: auto 0;
+    padding-bottom: calc(var(--car) * 0.0275);
+    transform: none;
   }
 }
 
@@ -2236,7 +2253,7 @@ h3 {
   background: white;
   color: #0c0c10;
 }
-@media (min-width: 1301px) and (max-width: 1500px) {
+@media (min-width: 1365px) and (max-width: 1500px) {
   nav {
     gap: 14px;
     font-size: 18px;
@@ -2727,12 +2744,16 @@ nav a[aria-current][href='#rescue']:before {
 /* Phones and tablets: the wreck, medics and second ship on top, the card below. No smoke, dust or engine flames here. */
 @media (max-width: 950px) {
   #rescue {
-    --wide: min(240vw, 1500px);
-    display: block;
-    height: auto;
-    min-height: 0;
-    padding-top: calc(var(--wide) * 0.5);
-    padding-bottom: calc(var(--edge) + 12px);
+    --least: min(240vw, 1500px);
+    --wide: var(--least); /* photo width */
+    flex-direction: column;
+    align-items: stretch;
+    padding: calc(var(--least) * 0.5) 0 var(--low);
+  }
+  @media (min-width: 501px) {
+    #rescue {
+      --wide: max(var(--least), (100svh - 226px) / 0.5626);
+    }
   }
   .scene-box {
     bottom: auto;
@@ -2762,7 +2783,7 @@ nav a[aria-current][href='#rescue']:before {
     left: auto;
     bottom: auto;
     width: auto;
-    margin: 0 var(--edge);
+    margin: auto var(--edge) 0;
     grid-template-columns: 1fr;
     gap: 18px;
     padding: 38px 24px 24px;
@@ -2771,17 +2792,13 @@ nav a[aria-current][href='#rescue']:before {
     transform: none;
     clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   }
-  #rescue .foot {
-    position: static;
-    margin: 26px var(--edge) 0;
-  }
 }
 @media (max-width: 500px) {
   .scene-box {
     top: 8vw;
   }
   #rescue {
-    padding-top: calc(var(--wide) * 0.5 + 8vw);
+    padding-top: calc(var(--least) * 0.5 + 8vw);
   }
   .scene-box:after {
     background: linear-gradient(#0b0a10, transparent 9%, transparent 70%, #0b0a10 97%);
@@ -2835,8 +2852,8 @@ html {
 #start .now {
   bottom: calc(var(--tab) * 2.1 + 22px);
 }
-/* Up to 1700px the bar takes the place of the Rescue menu link, and turns white in that section. Below 1301px only the link fits. */
-@media (min-width: 1301px) and (max-width: 1700px) {
+/* Up to 1700px the bar takes the place of the Rescue menu link, and turns white in that section. Below 1365px only the link fits. */
+@media (min-width: 1365px) and (max-width: 1700px) {
   nav a[href='#rescue'] {
     display: none;
   }
@@ -2845,7 +2862,7 @@ html {
     color: var(--red);
   }
 }
-@media (min-width: 1301px) and (max-width: 1420px) {
+@media (min-width: 1365px) and (max-width: 1470px) {
   .need {
     font-size: 17px;
     padding-inline: 0.7em;
@@ -2862,7 +2879,7 @@ html {
     font-size: 24px;
   }
 }
-@media (max-width: 1300px) {
+@media (max-width: 1364px) {
   .need {
     display: none;
   }
@@ -2873,7 +2890,9 @@ html {
   }
   #help,
   #race,
-  #times,
+  #times {
+    padding-bottom: var(--low);
+  }
   #watch {
     padding-bottom: 138px;
   }
@@ -2905,7 +2924,7 @@ html:not([data-phase='live']) [role='timer']:after {
   vertical-align: -0.12em;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23fff' d='M1 1h1.7v20H1ZM3 3L7 2V6L3 7ZM3 11L7 10V14L3 15ZM7 6L11 5.7V9.7L7 10ZM11 1.7L15 2.5V6.5L11 5.7ZM11 9.7L15 10.5V14.5L11 13.7ZM15 6.5L19 7.6V11.6L15 10.5ZM19 3.6L23 4V8L19 7.6ZM19 11.6L23 12V16L19 15.6Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='.7' d='M3 3L7 2L11 1.7L15 2.5L19 3.6L23 4V16L19 15.6L15 14.5L11 13.7L7 14L3 15Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-@media (min-width: 951px) and (max-width: 1300px) {
+@media (min-width: 951px) and (max-width: 1364px) {
   [role='timer'] {
     font-size: 18px;
     letter-spacing: 0.05em;
@@ -2979,4 +2998,106 @@ html:not([data-phase='live']) [role='timer']:after {
 @keyframes scroll-bounce {
   0%, 60%, 100% { transform: translateY(0); }
   30% { transform: translateY(4px); }
+}
+
+/* Narrow and tall windows: every card and scroll arrow sits as low as on the front page.
+   The heartbeat and lamps ride a little higher on their cards, to clear the arrows and the tab. */
+html {
+  --low: max(6svh, var(--tab) * 2.1 + 18px);
+}
+@media (max-width: 950px), (max-aspect-ratio: 5/4) {
+  .foot.scroll-cue {
+    bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  .blurb {
+    padding-bottom: 60px;
+  }
+  .pulse {
+    translate: 0 16%;
+  }
+  .lamps {
+    translate: 0 8%;
+  }
+}
+@media (min-width: 951px) and (max-aspect-ratio: 5/4) {
+  #help .blurb,
+  .strip {
+    bottom: var(--low);
+  }
+  #race .story {
+    margin-bottom: calc(var(--low) - 85px);
+  }
+  .board {
+    align-self: flex-end;
+    margin-bottom: calc(var(--low) - 85px);
+  }
+  .player {
+    bottom: calc(var(--low) + 12px); /* its frame is 12px wider */
+  }
+  #watch .foot {
+    bottom: 24px;
+  }
+}
+/* Watch: from here up its links fit beside the tab, so the screen can sit on the same line */
+@media (min-width: 850px) and (max-width: 950px) {
+  #watch {
+    padding-bottom: calc(var(--low) + 12px);
+  }
+  #watch .player {
+    margin-top: auto;
+  }
+  #watch .foot {
+    bottom: 14px;
+    inset-inline: 2vw;
+    letter-spacing: -0.02em;
+  }
+  #watch .links {
+    gap: 8px;
+  }
+}
+/* Rescue card: heading and button side by side where they fit; below that, the button fills the card */
+@media (min-width: 800px) and (max-width: 950px) {
+  #rescue {
+    --wide: max(var(--least), (100svh - 140px) / 0.5626);
+  }
+  .strip {
+    grid-template-columns: auto 1fr;
+    gap: 4vw;
+    padding-top: 42px;
+  }
+  .strip > div:last-child {
+    justify-self: end;
+  }
+  .strip h3 {
+    font-size: 4.1vw;
+  }
+}
+@media (max-width: 799px) {
+  .strip .act {
+    display: block;
+  }
+}
+@media (min-width: 501px) and (max-width: 799px) {
+  .strip h3 {
+    font-size: 6vw;
+  }
+}
+@media (min-width: 951px) {
+  .strip {
+    width: max(62vw, min(800px, 100vw - 2 * var(--edge) - 40px));
+  }
+}
+/* Race day: the table ends on the same line, and its rows share the spare height */
+@media (max-width: 950px) {
+  #times {
+    justify-content: flex-start;
+  }
+  .board {
+    margin-top: auto;
+  }
+}
+@media (min-width: 501px) and (max-width: 950px) {
+  .board .row {
+    min-height: min((100svh - 640px) / 10, 84px);
+  }
 }

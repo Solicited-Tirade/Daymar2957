@@ -197,6 +197,7 @@ function daymarTerrain(race) {
     version = 0
   settled(terrain, render)
   settled(car, render)
+  settled(race.querySelector('.story'), render) // on narrow screens the card's height moves the car
 }
 
 // Draw ruts in the ground plane, along the axle-to-axle direction.
