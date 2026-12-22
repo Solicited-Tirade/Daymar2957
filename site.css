@@ -2889,3 +2889,132 @@ nav a[aria-current][href='#rescue']:before {
     background: linear-gradient(#0b0a10, transparent 9%, transparent 70%, #0b0a10 97%);
   }
 }
+
+/* "Need a rescue?": a bar in the header, and a tab on the bottom edge of every page but Rescue */
+html {
+  --tab: clamp(24px, 2.19vw, 42px);
+}
+.need,
+.need-tab {
+  background: var(--red);
+  color: white;
+  font: 600 19px/1 Mohave;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.need {
+  padding: 0.68em 0.95em 0.56em;
+  transform: skew(-7deg);
+}
+.need-tab {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.6em 2.2em 0.5em;
+  font-size: var(--tab);
+  translate: -50%;
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+}
+.need-tab i {
+  width: 0.62em;
+  height: 0.62em;
+  background: currentColor;
+  clip-path: polygon(38% 0, 62% 0, 62% 52%, 86% 30%, 100% 46%, 50% 100%, 0 46%, 14% 30%, 38% 52%);
+}
+.need-tab.up i {
+  rotate: 180deg;
+}
+.need:hover,
+.need-tab:hover {
+  background: white;
+  color: var(--red);
+}
+#start .now {
+  bottom: calc(var(--tab) * 2.1 + 22px);
+}
+/* Up to 1700px the bar takes the place of the Rescue menu link, and turns white in that section. Below 1301px only the link fits. */
+@media (min-width: 1301px) and (max-width: 1700px) {
+  nav a[href='#rescue'] {
+    display: none;
+  }
+  header:has(nav a[href='#rescue'][aria-current]) .need {
+    background: white;
+    color: var(--red);
+  }
+}
+@media (min-width: 1301px) and (max-width: 1420px) {
+  .need {
+    font-size: 17px;
+    padding-inline: 0.7em;
+  }
+  header .badge {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 17px;
+  }
+  nav [aria-current] {
+    font-size: 24px;
+  }
+}
+@media (max-width: 1300px) {
+  .need {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .foot {
+    bottom: calc(var(--tab) * 2.1 + 8px);
+  }
+  #help,
+  #race,
+  #times,
+  #watch {
+    padding-bottom: 138px;
+  }
+}
+@media (max-width: 500px) {
+  html {
+    --tab: 22px;
+  }
+  .intro {
+    bottom: calc(var(--tab) * 2.1 + 18px);
+  }
+  #watch {
+    padding-bottom: 176px;
+  }
+}
+header > button {
+  flex: none;
+}
+/* Countdown: T - time, then a checkered flag */
+html[data-phase='soon'] [role='timer']:before {
+  content: 'T - ';
+}
+html:not([data-phase='live']) [role='timer']:after {
+  content: '';
+  display: inline-block;
+  width: 1.15em;
+  height: 1.05em;
+  margin-left: 0.4em;
+  vertical-align: -0.12em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23fff' d='M1 1h1.7v20H1ZM3 3L7 2V6L3 7ZM3 11L7 10V14L3 15ZM7 6L11 5.7V9.7L7 10ZM11 1.7L15 2.5V6.5L11 5.7ZM11 9.7L15 10.5V14.5L11 13.7ZM15 6.5L19 7.6V11.6L15 10.5ZM19 3.6L23 4V8L19 7.6ZM19 11.6L23 12V16L19 15.6Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='.7' d='M3 3L7 2L11 1.7L15 2.5L19 3.6L23 4V16L19 15.6L15 14.5L11 13.7L7 14L3 15Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (min-width: 951px) and (max-width: 1300px) {
+  [role='timer'] {
+    font-size: 18px;
+    letter-spacing: 0.05em;
+  }
+}
+@media (min-width: 951px) and (max-width: 1040px) {
+  html:not([data-phase='live']) [role='timer']:after {
+    display: none;
+  }
+}
