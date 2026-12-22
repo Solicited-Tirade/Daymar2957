@@ -174,7 +174,7 @@ new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return
     observer.disconnect()
-    for (const src of ['rescue-images.js', 'rescue-fx.js']) {
+    for (const src of ['js/rescue-images.js', 'js/rescue-fx.js']) {
       const script = document.createElement('script')
       script.src = src
       script.async = false // keep this order

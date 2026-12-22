@@ -1,5 +1,5 @@
 // Only the active city advances. Decode offscreen before changing the two visible layers.
-const cityPhotoBase = new URL('assets/cities/', document.currentScript.src)
+const cityPhotoBase = new URL('../assets/cities/', document.currentScript.src)
 
 function createGallery(backdrop, reduced) {
   const layer = document.createElement('div')

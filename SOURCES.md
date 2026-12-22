@@ -13,7 +13,7 @@ City photographs and licenses are credited in [Photo credits](assets/cities/cred
 - `daymar-helmet.webp` — ATMO / Daymar Rally helmet emblem (`https://directus.atmo.gg/assets/43313fa6-c95d-445a-b6be-7065411f8f14`)
 - `atmo-wordmark-white.webp` — ATMO Esports wordmark, white (`https://atmo.gg/atmo-wordmark-white.png`, trimmed and converted to WebP)
 - `daymar-dusk.webp` — ATMO / Daymar Rally sunset photo (`https://directus.atmo.gg/assets/a7794133-069d-476a-97fc-98f3ad4bc854`), recolored purple for the Watch section
-- `rescue/` and `rescue-images.js` — Medrunner rescue photo from the front page of `https://www.medrunner.space/`, split into sky and foreground layers
+- `rescue/` and `js/rescue-images.js` — Medrunner rescue photo from the front page of `https://www.medrunner.space/`, split into sky and foreground layers
 - `rally-buggy.webp` — ATMO / Daymar Rally buggy photo (`https://www.atmo.gg/daymar-rally-hero.jpg`)
 - `sc/sc-daymar.webp` — `File:Daymar_122019-Min.jpg` via Star Citizen Wiki (`https://media.starcitizen.tools/3/3b/Daymar_122019-Min.jpg`)
 - `sc/sc-cyclone.webp` — `File:Cyclone-RC.jpg` via Star Citizen Wiki (`https://media.starcitizen.tools/6/69/Cyclone-RC.jpg`)
@@ -21,6 +21,6 @@ City photographs and licenses are credited in [Photo credits](assets/cities/cred
 - The white star lamps are from the Medrunner countdown animation.
 - Sunlit ridges — [Daymar Rally media](https://www.daymarrally.com/media), [January 2019 landscape](https://images.squarespace-cdn.com/content/v1/5a712f6ed7bdceb7a61c77e5/1552367602776-JSTV5D71DHZCE9JGED5N/StarCitizen%2B2019-01-27%2B15-12-27.jpg?format=1500w). Local copy `assets/daymar-ridges.webp`.
 
-- `zones.js` — country codes and time zone identifiers from the public-domain IANA tzdb `zone.tab` (2026f local snapshot). The browser supplies country names and race-day offsets.
+- `js/zones.js` — country codes and time zone identifiers from the public-domain IANA tzdb `zone.tab` (2026f local snapshot). The browser supplies country names and race-day offsets.
 - `share.jpg` — link preview card, rendered from the front page
 - `favicon.svg` — Medrunner badge from `medrunner-logo-white.svg` on the campaign red

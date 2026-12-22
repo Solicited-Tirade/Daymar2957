@@ -36,7 +36,7 @@ h2,
 
 @font-face {
   font-family: 'Mohave';
-  src: url('assets/mohave.woff2') format('woff2');
+  src: url('../assets/mohave.woff2') format('woff2');
   font-weight: 300 700;
   font-display: swap;
 }
@@ -201,7 +201,7 @@ section {
 }
 #start:before {
   content: '';
-  background: url(assets/sc/sc-daymar.webp) center bottom/cover;
+  background: url(../assets/sc/sc-daymar.webp) center bottom/cover;
   opacity: 0.18;
   mask-image: linear-gradient(transparent 32%, black 72%, transparent);
 }
@@ -911,7 +911,7 @@ h2 {
   opacity: 0.94;
 }
 #race.ready .lamps i {
-  background-image: url(assets/lamp-classic-off.webp);
+  background-image: url(../assets/lamp-classic-off.webp);
 }
 #race.running .lamps img {
   animation: signal 5s linear infinite backwards;
@@ -936,7 +936,7 @@ h2 {
   mask-composite: intersect;
 }
 #race.ready .terrain:before {
-  background-image: url(assets/daymar-ridges.webp);
+  background-image: url(../assets/daymar-ridges.webp);
 }
 @media (max-width: 950px) {
   #race .terrain:before {
@@ -2642,7 +2642,7 @@ html[data-phase='over']:not(.playing) .player {
   height: 1.31em;
   margin: -0.3em 0.42em -0.3em 0;
   vertical-align: middle;
-  background: url('assets/medrunner-logo-white.svg') 0 0 / auto 100% no-repeat;
+  background: url('../assets/medrunner-logo-white.svg') 0 0 / auto 100% no-repeat;
   clip-path: none;
   transform: translateY(0.01em) skew(7deg);
 }
