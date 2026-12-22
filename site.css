@@ -660,12 +660,6 @@ h2 {
   .closing h2 {
     font-size: min(15vw, 94px);
   }
-  .lamps {
-    margin: 0 0 14px -5px;
-  }
-  .lamps i {
-    width: min(13vw, 65px);
-  }
   #times .badge {
     font-size: 18px;
     padding: 10px 16px;
@@ -1686,9 +1680,6 @@ h1 canvas {
 #help .foot {
   z-index: 3;
 }
-#help .pulse {
-  width: min(28vw, 500px);
-}
 /* Hangar */
 #help {
   background: #090911;
@@ -1737,10 +1728,6 @@ h1 canvas {
   #help h2 {
     font-size: min(15vw, 10svh);
     margin: 16px 0;
-  }
-  #help .pulse {
-    width: 54vw;
-    margin: -10px 0 6px;
   }
   #help .scene {
     top: 230px;
@@ -2266,14 +2253,26 @@ h3 {
 .blurb {
   position: relative;
   isolation: isolate;
-  padding: 28px 40px 30px 46px;
+  padding: 44px 18px 48px 68px;
 }
-/* Both cards end 11% above the bottom of the section. */
+/* Slant from the bottom edge, so whatever sits on that edge lines up with it at any height. */
+.blurb:before,
+.blurb:after {
+  transform-origin: bottom;
+}
+/* The tag sits on the top edge, like the two cards on the front page. */
+.blurb .tag,
+.blurb .check {
+  position: absolute;
+  top: -1.05em;
+  left: 37px;
+}
+/* Both cards end 11% above the bottom of the section, or higher on short screens to clear the footer line. */
 #help .blurb {
   position: absolute;
   z-index: 2;
-  right: var(--edge);
-  bottom: 11%;
+  right: calc(var(--edge) + 22px);
+  bottom: max(11%, 118px);
   width: max(36vw, 420px);
 }
 .blurb:before {
@@ -2282,7 +2281,6 @@ h3 {
   inset: 0;
   z-index: -1;
   background: #09090f;
-  border-bottom: 3px solid var(--red);
   transform: skewX(-7deg);
   box-shadow: 0 14px 34px #0009;
 }
@@ -2302,7 +2300,7 @@ h3 {
   animation: none;
   align-self: flex-end;
   width: max(33vw, 370px);
-  margin-bottom: calc(11vh - 85px);
+  margin-bottom: calc(max(11vh, 118px) - 85px);
 }
 #race h2 {
   position: absolute;
@@ -2319,31 +2317,53 @@ h3 {
 #race h2 em {
   color: #c00505;
 }
-#race .lamps {
-  margin-bottom: 12px;
-}
-#race .lamps i {
-  width: 3.4vw;
-}
 #race .blurb {
-  margin-top: 14px;
+  margin: 0 22px 0 -22px;
+}
+/* The heartbeat and the start lights take the place of the red line under the cards. */
+.pulse,
+.lamps {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  margin: 0;
+}
+.pulse {
+  height: 64px;
+  translate: 0 47%;
+  overflow: visible;
+}
+.pulse path {
+  opacity: 0.8;
+}
+.lamps {
+  justify-content: center;
+  gap: clamp(14px, 1.7vw, 36px);
+  translate: 0 50%;
+}
+.lamps i {
+  width: clamp(38px, 2.9vw, 64px);
 }
 @media (max-width: 950px) {
   #help {
     flex-direction: column;
   }
   .blurb {
-    padding: 22px 26px 24px 30px;
+    padding: 34px 17px 42px 39px;
+  }
+  .blurb .tag,
+  .blurb .check {
+    left: 14px;
   }
   #help .blurb {
     position: relative;
     right: auto;
     bottom: auto;
-    width: calc(100% - 16px);
-    margin: 48vw auto 0;
+    width: auto;
+    margin: 48vw 17px 26px -1px;
   }
   #race .blurb {
-    margin: 14px 8px 0;
+    margin: 14px 17px 26px -1px;
   }
   .blurb:before,
   .blurb:after {
@@ -2377,11 +2397,5 @@ h3 {
     right: 50%;
     width: var(--car);
     transform: translateX(50%);
-  }
-  #race .lamps {
-    margin-bottom: 12px;
-  }
-  #race .lamps i {
-    width: min(9vw, 52px);
   }
 }
