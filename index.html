@@ -21,6 +21,7 @@
     <meta name="theme-color" content="#aa0000" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href="assets/mohave.woff2" crossorigin />
+    <link rel="stylesheet" href="city-gallery.css">
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
@@ -136,6 +137,10 @@
           <a href="#race"><span>Our racing team</span>In front</a>
         </div>
         <a class="badge now when-live" href="#watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" /></svg>Watch live</a>
+        <div class="foot scroll-cue">
+          <a href="#help" aria-label="Scroll to Medical">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a href="#help" aria-label="Scroll to Medical">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+        </div>
         <a class="need-tab" href="#rescue">Need a rescue?<i></i></a>
       </section>
       <section id="help">
@@ -164,7 +169,10 @@
             <use href="#beat" />
           </svg>
         </div>
-        <footer class="foot"><a href="#race">Meet the racing side ↓</a></footer>
+        <div class="foot scroll-cue">
+          <a href="#race" aria-label="Scroll to Racing">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a href="#race" aria-label="Scroll to Racing">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+        </div>
         <a class="need-tab" href="#rescue">Need a rescue?<i></i></a>
       </section>
       <section id="race">
@@ -237,7 +245,10 @@
             </div>
           </div>
         </div>
-        <footer class="foot"><a href="#times">Race day ↓</a></footer>
+        <div class="foot scroll-cue">
+          <a href="#rescue" aria-label="Scroll to Rescue">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a href="#rescue" aria-label="Scroll to Rescue">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+        </div>
         <a class="need-tab" href="#rescue">Need a rescue?<i></i></a>
       </section>
       <section id="rescue">
@@ -251,7 +262,10 @@
         </div>
         <div class="strip"><div><small class="tag">Medical response</small><h3>On or off the track,<br>every rescue is free.</h3></div>
           <div><a class="act" href="https://portal.medrunner.space">NEED A RESCUE? CLICK HERE TO SUBMIT AN EMERGENCY REQUEST!</a><p><small>Our medics answer calls across the ’verse, year-round.</small></p></div></div>
-        <footer class="foot"><a href="#times">Race day ↓</a></footer>
+        <div class="foot scroll-cue">
+          <a href="#times" aria-label="Scroll to Race day">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a href="#times" aria-label="Scroll to Race day">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+        </div>
       </section>
       <section id="times">
         <div class="story">
@@ -261,13 +275,22 @@
             <span>2027</span>
           </h2>
           <p id="zone-note"></p>
-          <a class="badge" href="https://www.twitch.tv/atmoesports"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
-              /></svg
-            >/ATMOESPORTS</a
-          >
+          <div class="race-actions">
+            <a class="badge" href="https://www.twitch.tv/atmoesports"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"
+                /></svg
+              >/ATMOESPORTS</a
+            >
+            <a class="badge calendar-button" href="daymar-rally-2957.ics" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M7 3v4m10-4v4M3 10h18m-13 5h3" />
+              </svg>
+              Add to calendar
+            </a>
+          </div>
         </div>
         <div class="board">
           <div class="city-guide"><span>Closest time zone</span></div>
@@ -320,12 +343,14 @@
             <span id="zone-label">Choose a time zone</span>
             <time datetime="2027-01-23T16:00:00Z">Sat 23 Jan · 16:00 UTC</time>
           </button>
-          <a class="save-start" href="daymar-rally-2957.ics" download>Add to calendar +</a>
           <a class="credits" href="assets/cities/credits.html" target="_blank" rel="noopener"
             >Photo credits</a
           >
         </div>
-        <footer class="foot"><span>Daymar Rally 2957</span><a href="#watch">Broadcast ↓</a></footer>
+        <div class="foot scroll-cue">
+          <a href="#watch" aria-label="Scroll to Watch">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a href="#watch" aria-label="Scroll to Watch">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+        </div>
         <a class="need-tab up" href="#rescue">Need a rescue?<i></i></a>
       </section>
       <section id="watch">
@@ -391,6 +416,7 @@
     <script src="medical-dust.js"></script>
     <script src="racing.js"></script>
     <script src="zones.js"></script>
+    <script src="city-gallery.js"></script>
     <script src="cities.js"></script>
     <script src="sash.js"></script>
     <script src="hero-fx.js"></script>

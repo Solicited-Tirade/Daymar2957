@@ -1,0 +1,202 @@
+.city-scenes {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: paint;
+}
+#times .city-scenes::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #09091160, transparent 29%, transparent 73%, #09091188),
+    linear-gradient(90deg, #09091135, transparent 45%, #09091140);
+}
+.city-photos {
+  position: absolute;
+  inset: 0;
+}
+.city-scenes figure {
+  position: absolute;
+  inset: 0 -3%;
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .city-scenes figure {
+    /* Both photos travel at the same speed throughout the crossfade. */
+    animation: city-glide 17s linear infinite alternate;
+    will-change: transform;
+  }
+}
+@keyframes city-glide {
+  from {
+    transform: translate3d(-2.25%, 0, 0);
+  }
+  to {
+    transform: translate3d(2.25%, 0, 0);
+  }
+}
+.city-scenes img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.city-scenes figure:not([data-photo='1']) img {
+  object-position: var(--focus, 50% 50%);
+}
+.city-scenes [data-code='lon'][data-photo='4'] {
+  --focus: 66% 48%;
+}
+
+.city-scenes [data-code='par'][data-photo='3'] {
+  --focus: 48% 55%;
+}
+
+.city-scenes [data-code='tyo'][data-photo='4'] {
+  --focus: 58% 48%;
+}
+
+.city-scenes [data-code='syd'][data-photo='3'] {
+  --focus: 48% 50%;
+}
+
+.city-scenes [data-code='rio'][data-photo='3'] {
+  --focus: 50% 52%;
+}
+
+.city-scenes [data-code='nyc'][data-photo='4'] {
+  --focus: 43% 55%;
+}
+
+.city-scenes [data-code='mex'][data-photo='4'] {
+  --focus: 68% 55%;
+}
+.city-scenes [data-code='mex'][data-photo='3'] {
+  --focus: 49% 43%;
+}
+
+.city-scenes [data-code='lon'][data-photo='3'] {
+  --focus: 44% 48%;
+}
+
+.city-scenes [data-code='cpt'][data-photo='2'] {
+  --focus: 48% 46%;
+}
+
+.city-scenes [data-code='cpt'][data-photo='3'] {
+  --focus: 36% 54%;
+}
+
+.city-scenes [data-code='cpt'][data-photo='4'] {
+  --focus: 48% 49%;
+}
+
+.city-scenes [data-code='lax'][data-photo='3'] {
+  --focus: 65% 50%;
+}
+
+.city-scenes [data-code='lax'][data-photo='4'] {
+  --focus: 49% 48%;
+}
+
+.city-scenes [data-code='akl'][data-photo='2'] {
+  --focus: 49% 55%;
+}
+
+.city-scenes [data-code='akl'][data-photo='3'] {
+  --focus: 54% 50%;
+}
+
+.city-scenes [data-code='nbo'][data-photo='3'] {
+  --focus: 43% 52%;
+}
+
+.city-scenes [data-code='dxb'][data-photo='2'] {
+  --focus: 63% 55%;
+}
+
+.city-scenes [data-code='dxb'][data-photo='3'] {
+  --focus: 47% 49%;
+}
+
+.city-scenes [data-code='rio'][data-photo='4'] {
+  --focus: 45% 47%;
+}
+
+.city-scenes [data-code='syd'][data-photo='2'] {
+  --focus: 51% 49%;
+}
+
+.city-scenes [data-code='tyo'][data-photo='3'] {
+  --focus: 44% 36%;
+}
+
+.city-scenes [data-code='lax'][data-photo='1'] img {
+  object-position: 50% 50%;
+}
+.city-scenes [data-code='lax'][data-photo='2'] {
+  --focus: 54% 55%;
+}
+.city-scenes [data-code='bom'][data-photo='3'] {
+  --focus: 68% 55%;
+}
+.city-scenes [data-code='lon'][data-photo='2'] {
+  --focus: 64% 50%;
+}
+.city-scenes [data-code='nbo'][data-photo='2'] {
+  --focus: 40% 68%;
+}
+.city-scenes [data-code='nyc'][data-photo='3'] {
+  --focus: 60% 60%;
+}
+.city-scenes [data-code='par'][data-photo='2'] {
+  --focus: 55% 63%;
+}
+.city-scenes [data-code='sin'][data-photo='3'] {
+  --focus: 30% 62%;
+}
+.city-scenes [data-code='sin'][data-photo='4'] {
+  --focus: 45% 58%;
+}
+.city-scenes [data-code='tyo'][data-photo='2'] {
+  --focus: 42% 60%;
+}
+/* Keep landmarks in view as the backdrop crops to portrait screens. */
+.city-scenes [data-code='akl'][data-photo='1'] img {
+  object-position: 74% 50%;
+}
+.city-scenes [data-code='bom'][data-photo='1'] img {
+  object-position: 65% 49%;
+}
+.city-scenes [data-code='cpt'][data-photo='1'] img {
+  object-position: 58% 35%;
+}
+.city-scenes [data-code='dxb'][data-photo='1'] img {
+  object-position: 56% 54%;
+}
+.city-scenes [data-code='mex'][data-photo='1'] img {
+  object-position: 55% 49%;
+}
+.city-scenes [data-code='nbo'][data-photo='1'] img {
+  object-position: 55% 50%;
+}
+.city-scenes [data-code='rio'][data-photo='1'] img {
+  object-position: 73% 42%;
+}
+.city-scenes [data-code='sin'][data-photo='1'] img {
+  object-position: 44% 42%;
+}
+.city-scenes [data-code='nyc'][data-photo='1'] img {
+  object-position: 55% 75%;
+}
+.city-scenes [data-code='lon'][data-photo='1'] img {
+  object-position: 95% 50%;
+}
+.city-scenes [data-code='par'][data-photo='1'] img {
+  object-position: 28% 50%;
+}
