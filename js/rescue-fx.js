@@ -50,7 +50,8 @@
     float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return texture2D(noise,(i+f+.5)/256.).r; }
     float fbm(vec2 p){ return .52*n2(p)+.26*n2(p*2.03+17.1)+.14*n2(p*4.1+5.3)+.08*n2(p*8.3+41.7); }
     vec2 hid(){ return texture2D(mask,P/vec2(1500.,844.)).rg; }
-    float ss(float a,float b,float x){ return smoothstep(a,b,x); }`
+    float ss(float a,float b,float x){ return smoothstep(a,b,x); }
+    vec4 shine(vec3 c){ c=min(c,1.); return vec4(c,max(c.r,max(c.g,c.b))); }` // light needs opacity to match: wide-color screens (Macs) drop color that has none
   const QUAD = `attribute vec2 a; uniform vec4 box; varying vec2 P;
     void main(){ P=mix(box.xy,box.zw,a); gl_Position=vec4(P.x/750.-1.,1.-P.y/422.,0.,1.); }`
 
@@ -85,7 +86,7 @@
     void main(){
       vec2 d=(P-at.xy)/at.zw; float g=exp(-dot(d,d)*2.6);
       float f=.72+.4*n2(vec2(t*6.5,tint.w))+.16*n2(vec2(t*17.,tint.w+7.));
-      gl_FragColor=vec4(tint.rgb*g*f,0.);
+      gl_FragColor=shine(tint.rgb*g*f);
     }`
 
   // Ship light. The photo's own lights are a picture that is added back while on.
@@ -102,7 +103,7 @@
       vec2 f=(P-at.xy)/flood.xy; float far=dot(f,f), fall=max(1.-far,0.); fall*=fall/(1.+far*3.);
       vec3 s=texture2D(hull,q).rgb; // the surface's own brightness, so panels, rails and markings show in the glow
       c+=vec3(1.,.1,.06)*fall*flood.z*(mix(s.r,s.g,flood.w)+s.b*.3);
-      gl_FragColor=vec4(c*on,0.);
+      gl_FragColor=shine(c*on);
     }`
 
   // Engine flame: white-hot core, orange lip, pale violet tail.
@@ -179,7 +180,7 @@
         size=(kind.y>.5?mix(6.,12.,a):mix(1.5,3.7,b*b))*mix(1.,.55,k);
         float glow=ss(k)*(.62+.38*sin(T*mix(9.,21.,a)+r.w*20.));
         vec3 col=mix(vec3(1.,.86,.5),vec3(1.,.42,.08),smoothstep(0.,.3,k)); col=mix(col,vec3(.85,.13,.02),smoothstep(.45,1.,k));
-        q=vec4(col*glow*(kind.y>.5?.34:1.),0.); soft=kind.y>.5?1.:0.;
+        q=vec4(col,1.)*glow*(kind.y>.5?.34:1.); soft=kind.y>.5?1.:0.;
       } else {
         float big=step(.4,r.z), z=mix(.62,1.,big), side=a<.5?-1.:1.;
         vec2 o=mix(vec2(867.,566.),vec2(1222.,592.),big);

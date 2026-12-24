@@ -2790,12 +2790,23 @@ nav a[aria-current][href='#rescue']:before {
     clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   }
 }
+/* Phones: the photo is smaller and starts lower, so the wreck, the injured and the big ship all fit under the headline. */
 @media (max-width: 500px) {
+  #rescue {
+    --least: 150vw;
+    --drop: 36vw; /* how far the photo sits below the top of its box */
+    padding-top: calc(var(--least) * 0.5 + var(--drop) + 8vw);
+  }
   .scene-box {
     top: 8vw;
+    height: calc(var(--wide) * 0.5626 + var(--drop));
   }
-  #rescue {
-    padding-top: calc(var(--least) * 0.5 + 8vw);
+  .scene-box img,
+  .scene-box > canvas {
+    top: var(--drop);
+  }
+  .scene-box picture:first-child img {
+    mask-image: linear-gradient(transparent, black 26%); /* no hard edge at the top of the sky */
   }
   .scene-box:after {
     background: linear-gradient(#0b0a10, transparent 9%, transparent 70%, #0b0a10 97%);
