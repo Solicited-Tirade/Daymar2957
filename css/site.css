@@ -15,7 +15,7 @@ h2,
 .city-name,
 .board strong,
 .board time,
-[role='timer'] {
+.timer {
   text-rendering: geometricPrecision;
 }
 @media (max-resolution: 1.5dppx) {
@@ -29,7 +29,7 @@ h2,
   .tag,
   .board strong,
   .board time,
-  [role='timer'] {
+  .timer {
     text-shadow: 0 1px 2px #0004;
   }
 }
@@ -48,7 +48,8 @@ html {
   scroll-behavior: smooth;
   background: #0c0c10;
   color: white;
-  --red: #aa0000;
+  --red: #aa0000; /* Medrunner red */
+  --red-text: #d01010; /* Medrunner red, lightened for words on dark backgrounds, where --red is too dark to read */
   --edge: 5vw;
 }
 body,
@@ -143,7 +144,7 @@ small,
 small {
   color: #d4d4db;
 }
-[role='timer'] {
+.timer {
   display: block;
   font: 600 21px/1.1 Mohave;
   letter-spacing: 0.09em;
@@ -358,7 +359,7 @@ h2 {
     align-items: center;
     letter-spacing: -0.04em;
   }
-  [role='timer'] {
+  .timer {
     font-size: 17px;
     margin-top: 2px;
   }
@@ -704,7 +705,7 @@ h2 {
     visibility: visible;
     pointer-events: auto;
   }
-  [role='timer'] {
+  .timer {
     font-size: 20px;
   }
   h1 {
@@ -800,7 +801,7 @@ h2 {
 #help em,
 #race em {
   font-style: normal;
-  color: var(--red);
+  color: var(--red-text);
 }
 .terrain {
   position: absolute;
@@ -1145,7 +1146,7 @@ h1 canvas {
 }
 #times h2 > span:first-child,
 #times h2 > span:last-child {
-  color: var(--red);
+  color: var(--red-text);
 }
 #times h2 > span:first-child {
   grid-row: 1/3;
@@ -1708,7 +1709,7 @@ h1 canvas {
   font: 600 14px system-ui;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: #e05757;
+  text-decoration-color: var(--red-text);
 }
 #zone-options {
   max-height: min(43dvh, 320px);
@@ -2037,7 +2038,7 @@ h3 {
 /* Red endings of the card headings */
 :is(#help, #race, #rescue) h3 em {
   font-style: normal;
-  color: #e8292a;
+  color: var(--red-text);
 }
 .reel,
 .reel i {
@@ -2137,7 +2138,7 @@ h3 {
   text-shadow: 0 10px 50px #0007;
 }
 #race h2 em {
-  color: #c00505;
+  color: var(--red-text);
 }
 #race .blurb {
   margin: 0 22px 0 -22px;
@@ -2267,7 +2268,7 @@ h3 {
     font-size: 20px;
   }
 }
-[role='timer'] {
+.timer {
   white-space: nowrap;
 }
 
@@ -2283,10 +2284,10 @@ html {
   --twitch: #9146ff;
   --twitch-light: #c9adff;
 }
-html:not([data-phase='soon']) [role='timer'] {
+html:not([data-phase='soon']) .timer {
   text-transform: uppercase;
 }
-html[data-phase='live'] [role='timer'] {
+html[data-phase='live'] .timer {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2295,7 +2296,7 @@ html[data-phase='live'] [role='timer'] {
   background: var(--twitch);
   color: white;
 }
-html[data-phase='live'] [role='timer']:before {
+html[data-phase='live'] .timer:before {
   content: '';
   width: 10px;
   height: 10px;
@@ -2614,7 +2615,7 @@ html[data-phase='over']:not(.playing) .player {
 #rescue h2 em {
   display: block;
   font-style: normal;
-  color: #d01010;
+  color: var(--red-text);
   font-size: min(19.5vw, 35.1vh);
   line-height: 0.8;
   margin-top: calc(0.03em + 3.5vh);
@@ -2905,10 +2906,10 @@ header > button {
   flex: none;
 }
 /* Countdown: T - time, then a checkered flag */
-html[data-phase='soon'] [role='timer']:before {
+html[data-phase='soon'] .timer:before {
   content: 'T - ';
 }
-html:not([data-phase='live']) [role='timer']:after {
+html:not([data-phase='live']) .timer:after {
   content: '';
   display: inline-block;
   width: 1.15em;
@@ -2918,13 +2919,13 @@ html:not([data-phase='live']) [role='timer']:after {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23fff' d='M1 1h1.7v20H1ZM3 3L7 2V6L3 7ZM3 11L7 10V14L3 15ZM7 6L11 5.7V9.7L7 10ZM11 1.7L15 2.5V6.5L11 5.7ZM11 9.7L15 10.5V14.5L11 13.7ZM15 6.5L19 7.6V11.6L15 10.5ZM19 3.6L23 4V8L19 7.6ZM19 11.6L23 12V16L19 15.6Z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='.7' d='M3 3L7 2L11 1.7L15 2.5L19 3.6L23 4V16L19 15.6L15 14.5L11 13.7L7 14L3 15Z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 @media (min-width: 951px) and (max-width: 1364px) {
-  [role='timer'] {
+  .timer {
     font-size: 18px;
     letter-spacing: 0.05em;
   }
 }
 @media (min-width: 951px) and (max-width: 1040px) {
-  html:not([data-phase='live']) [role='timer']:after {
+  html:not([data-phase='live']) .timer:after {
     display: none;
   }
 }
@@ -3089,5 +3090,53 @@ html {
 @media (min-width: 501px) and (max-width: 950px) {
   .board .row {
     min-height: min((100svh - 640px) / 10, 84px);
+  }
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* clip-path cuts off the focus outline on these links, so they change color instead */
+.badge:not(.calendar-button):focus-visible {
+  background: white;
+  color: #1b0b3a;
+}
+.badge:not(.calendar-button):focus-visible svg {
+  fill: currentColor;
+}
+.need-tab:focus-visible {
+  background: white;
+  color: var(--red);
+}
+
+/* Keep the page still behind the time zone picker */
+#zone-picker {
+  overscroll-behavior: contain;
+}
+#zone-picker::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* High contrast mode removes the highlight's background and shadow */
+@media (forced-colors: active) {
+  #zone-options .active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* On phones these words are too small for --red-text (small text needs 4.5:1 contrast), so they go brighter */
+@media (max-width: 420px) {
+  .slots {
+    --red-text: #e8292a;
   }
 }

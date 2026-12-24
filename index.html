@@ -33,7 +33,8 @@
       <div class="date">
         <button class="date-trigger" type="button" aria-expanded="false" aria-controls="date-card">
           <span id="header-day">SAT 23 JAN 2027</span
-          ><span role="timer" aria-label="Countdown in days, hours, minutes and seconds"
+          ><span class="visually-hidden when-soon">Starts in days, hours, minutes, seconds:</span
+          ><span class="timer"
             >00 : 00 : 00 : 00</span
           >
         </button>
@@ -139,7 +140,7 @@
         <a class="badge now when-live" href="#watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z" /></svg>Watch live</a>
         <div class="foot scroll-cue">
           <a href="#help" aria-label="Scroll to Medical">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
-          <a href="#help" aria-label="Scroll to Medical">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a tabindex="-1" aria-hidden="true" href="#help">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
         </div>
         <a class="need-tab" href="#rescue">Need a rescue?<i></i></a>
       </section>
@@ -184,7 +185,7 @@
         </div>
         <div class="foot scroll-cue">
           <a href="#race" aria-label="Scroll to Racing">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
-          <a href="#race" aria-label="Scroll to Racing">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a tabindex="-1" aria-hidden="true" href="#race">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
         </div>
         <a class="need-tab" href="#rescue">Need a rescue?<i></i></a>
       </section>
@@ -260,7 +261,7 @@
         </div>
         <div class="foot scroll-cue">
           <a href="#rescue" aria-label="Scroll to Rescue">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
-          <a href="#rescue" aria-label="Scroll to Rescue">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a tabindex="-1" aria-hidden="true" href="#rescue">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
         </div>
         <a class="need-tab" href="#rescue">Need a rescue?<i></i></a>
       </section>
@@ -281,7 +282,7 @@
             CLICK HERE TO SUBMIT AN EMERGENCY REQUEST!</a><p><small>Our medics answer calls across the ’verse, year-round.</small></p></div></div>
         <div class="foot scroll-cue">
           <a href="#times" aria-label="Scroll to Race day">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
-          <a href="#times" aria-label="Scroll to Race day">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a tabindex="-1" aria-hidden="true" href="#times">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
         </div>
       </section>
       <section id="times">
@@ -366,7 +367,7 @@
         </div>
         <div class="foot scroll-cue">
           <a href="#watch" aria-label="Scroll to Watch">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
-          <a href="#watch" aria-label="Scroll to Watch">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
+          <a tabindex="-1" aria-hidden="true" href="#watch">Scroll<span class="scroll-arrows" aria-hidden="true"></span></a>
         </div>
         <a class="need-tab up" href="#rescue">Need a rescue?<i></i></a>
       </section>

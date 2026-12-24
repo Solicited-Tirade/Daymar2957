@@ -1,7 +1,7 @@
 const root = document.documentElement,
   startTime = new Date('2027-01-23T16:00:00Z'),
   liveHours = 8 // how long the page says "live" after the start
-const timer = document.querySelector('[role=timer]'),
+const timer = document.querySelector('.timer'),
   button = document.querySelector('header > button')
 
 let paused = false
@@ -83,7 +83,6 @@ function setPhase(phase) {
   root.dataset.phase = phase
   if (phase !== 'soon') {
     timer.textContent = phase === 'live' ? 'Live now' : 'Finished'
-    timer.removeAttribute('aria-label')
   }
   root.dispatchEvent(new Event('phase'))
 }
