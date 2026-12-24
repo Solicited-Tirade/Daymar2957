@@ -193,9 +193,11 @@ const shuffle = () => {
 }
 let rolls = 0
 shuffle()
-reel.addEventListener('animationiteration', () => {
+// The roll stops on the new line until the lines are swapped. A looping animation can jump back first, which flashes the old line.
+reel.addEventListener('animationend', () => {
   const step = ++rolls % lines.length
   // The last line of a round joins the next round anywhere but first
   reel.insertBefore(lines[0], step ? null : (lines[2 + random(lines.length - 1)] ?? null))
   if (step === lines.length - 1) shuffle()
+  reel.getAnimations()[0].currentTime = 0
 })
