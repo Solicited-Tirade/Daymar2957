@@ -2843,11 +2843,32 @@ html {
   translate: -50%;
   clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
 }
+/* The arrow is the top half of the logo's asterisk. On hover the bottom half slides up and completes it.
+   Tabs that point up are the same thing turned over. */
 .need-tab i {
-  width: 0.62em;
-  height: 0.62em;
+  position: relative;
+  width: 0.98em;
+  height: 1em;
+}
+.need-tab i:before,
+.need-tab i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: currentColor;
-  clip-path: polygon(38% 0, 62% 0, 62% 52%, 86% 30%, 100% 46%, 50% 100%, 0 46%, 14% 30%, 38% 52%);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12.2345 12.3715 54 55'%3E%3Cpath d='M33.4127 29.7489V13.9369C33.4127 13.1823 34.0252 12.5673 34.777 12.5673H43.6919C44.4437 12.5673 45.0563 13.1823 45.0563 13.9369V29.7489L58.6993 21.841C59.3497 21.4636 60.1879 21.6901 60.5637 22.3428L65.0211 30.0922C65.3969 30.7449 65.1715 31.5862 64.5213 31.9635L39.2345 46.618L13.9477 31.9635C13.2975 31.5862 13.072 30.7449 13.4478 30.0922L17.9054 22.3428C18.2812 21.6901 19.1193 21.4636 19.7695 21.841Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  transition: translate 0.35s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+.need-tab i:before {
+  translate: 0 18.7%; /* alone, the arrow sits level with the words */
+}
+.need-tab i:after {
+  rotate: 180deg;
+  translate: 0 135%; /* waits past the edge of the tab, which hides it */
+}
+.need-tab:is(:hover, :focus-visible) i:before,
+.need-tab:is(:hover, :focus-visible) i:after {
+  translate: 0 0;
 }
 .need-tab.up i {
   rotate: 180deg;
